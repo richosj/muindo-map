@@ -1,0 +1,66 @@
+<article class="coast-doc" aria-label="관리유형">
+  <div class="coast-tabbar" role="tablist" aria-label="관리유형 탭">
+    <button type="button" class="is-on" role="tab" aria-selected="true" data-doc-tab="intro">유형안내</button>
+    <button type="button" role="tab" aria-selected="false" data-doc-tab="rule">유형별 도서</button>
+  </div>
+
+  <div class="coast-doc-body" data-doc-panel="intro">
+    <h2>무인도서 관리유형</h2>
+    <p>
+      무인도서의 보전 및 관리에 관한 법률에 따라 보전 가치와 이용 가능성을 따져
+      절대보전, 준보전, 이용가능, 개발가능으로 나눕니다. 이 화면의 도서와 수치는 화면 구성용 표본입니다.
+    </p>
+    <div class="coast-flow" aria-hidden="true">
+      <span>보전가치</span>
+      <i></i>
+      <span>이용가능성</span>
+      <i></i>
+      <strong>관리유형</strong>
+    </div>
+    <table class="coast-table">
+      <caption class="sr-only">관리유형 구분</caption>
+      <thead>
+        <tr>
+          <th scope="col">구분</th>
+          <th scope="col">유형</th>
+          <th scope="col">기준</th>
+          <th scope="col">행위</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" rowspan="4">관리<br />유형</th>
+          <td><span class="legend-dot" style="background:#eb003b"></span>절대보전</td>
+          <td>보전 가치가 매우 높은 도서</td>
+          <td>출입·채취·건축을 원칙적으로 제한</td>
+        </tr>
+        <tr>
+          <td><span class="legend-dot" style="background:#bd8600"></span>준보전</td>
+          <td>보전을 전제로 제한 이용이 가능한 도서</td>
+          <td>조사와 제한된 출입만 허용</td>
+        </tr>
+        <tr>
+          <td><span class="legend-dot" style="background:#228738"></span>이용가능</td>
+          <td>규정된 범위에서 이용이 가능한 도서</td>
+          <td>출입과 체험 등 허용된 이용</td>
+        </tr>
+        <tr>
+          <td><span class="legend-dot" style="background:#0b50d0"></span>개발가능</td>
+          <td>관리계획에 따라 개발을 검토하는 도서</td>
+          <td>개발 행위 검토</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="coast-doc-body" data-doc-panel="rule" hidden>
+    <h2>유형별 도서 보기</h2>
+    <p>유형을 고르면 목록과 지도가 그 유형만 보여 줍니다.</p>
+    <ul class="member-board">
+      <li><button type="button" data-menu="type" data-value="absolute">절대보전</button></li>
+      <li><button type="button" data-menu="type" data-value="semi">준보전</button></li>
+      <li><button type="button" data-menu="type" data-value="use">이용가능</button></li>
+      <li><button type="button" data-menu="type" data-value="dev">개발가능</button></li>
+    </ul>
+  </div>
+</article>

@@ -1,0 +1,31 @@
+<aside id="status-panel" class="status-panel" aria-label="무인도서 현황" hidden>
+  <div id="status-body" class="status-body">
+    <header class="status-head">
+      <h2>무인도서 현황</h2>
+      <button type="button" class="status-close" data-action="close-status" aria-label="현황 닫기">
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="status-summary">
+      <p>검색 결과<strong><span id="stat-total">0</span>곳</strong></p>
+      <p>현재 지도 범위<strong><span id="stat-bounds">0</span>곳</strong></p>
+    </div>
+    <p class="status-lead">막대는 검색 결과에서 각 항목이 차지하는 비율입니다.</p>
+
+    <section>
+      <h3>관리유형</h3>
+      <ul id="stat-types" class="stat-list"></ul>
+    </section>
+    <section>
+      <h3>해역</h3>
+      <ul id="stat-seas" class="stat-list"></ul>
+    </section>
+    <section>
+      <h3>선택한 도서</h3>
+      <div id="stat-selected" class="stat-selected">
+        <p>목록이나 지도에서 도서를 선택하면 요약이 표시됩니다.</p>
+      </div>
+    </section>
+    <p class="status-note">면적·좌표·관리유형은 화면 구성용 표본이며 고시 정보와 다를 수 있습니다.</p>
+  </div>
+</aside>

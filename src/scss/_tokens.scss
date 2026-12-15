@@ -1,0 +1,25 @@
+:root {
+  /* KRDS 디자인 토큰에 맞춤 (krds_tokens.css) */
+  --mu-primary: var(--krds-color-light-primary-50, #256ef4);
+  --mu-primary-strong: var(--krds-color-light-primary-60, #0b50d0);
+  --mu-text: var(--krds-color-light-gray-90, #1e2124);
+  --mu-text-subtle: var(--krds-color-light-gray-70, #464c53);
+  --mu-text-muted: var(--krds-color-light-gray-50, #6d7882);
+  --mu-border: var(--krds-color-light-gray-20, #cdd1d5);
+  --mu-border-light: var(--krds-color-light-gray-10, #e6e8ea);
+  --mu-surface: var(--krds-color-light-gray-0, #ffffff);
+  --mu-surface-subtle: var(--krds-color-light-gray-5, #f4f5f6);
+  --mu-danger: var(--krds-color-light-danger-50, #de3412);
+  --mu-warning: var(--krds-color-light-warning-50, #9e6a00);
+  --mu-success: var(--krds-color-light-success-50, #228738);
+  --mu-info: var(--krds-color-light-information-50, #0b78cb);
+  --mu-shadow: 0 1px 2px rgba(21, 32, 51, 0.06);
+  --mu-shadow-lg: 0 10px 28px rgba(21, 32, 51, 0.12);
+  --mu-float: 0 12px 32px rgba(21, 32, 51, 0.14);
+  --mu-radius: 10px;
+  --mu-header-h: 68px;
+  --mu-side-w: 380px;
+  --mu-ink: #172033;
+  --mu-line: #e7ebf0;
+  --mu-panel: #f6f8fb;
+}

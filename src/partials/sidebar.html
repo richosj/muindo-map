@@ -1,0 +1,100 @@
+<aside class="sidebar" id="sidebar" aria-label="무인도서 목록">
+  <button type="button" class="sheet-handle" id="sheet-handle" aria-label="목록 펼치기">
+    <span class="sheet-handle-bar" aria-hidden="true"></span>
+    <span class="sheet-label"></span>
+  </button>
+
+  <div class="sidebar-head">
+    <div class="sidebar-intro">
+      <strong>무인도서 찾기</strong>
+      <span>표본 데이터</span>
+    </div>
+    <form class="search-combo" id="search-form" role="search">
+      <label class="sr-only" for="search-scope">검색 범위</label>
+      <select id="search-scope" class="krds-form-select medium search-scope" title="검색 범위">
+        <option value="all">전체</option>
+        <option value="name">도서명</option>
+        <option value="code">관리번호</option>
+        <option value="region">지역</option>
+      </select>
+      <label class="sr-only" for="search-keyword">검색어</label>
+      <input
+        id="search-keyword"
+        class="krds-input medium"
+        type="search"
+        placeholder="도서명, 지역, 관리번호 검색"
+        autocomplete="off"
+      />
+      <button type="submit" class="search-submit" aria-label="검색">
+        <i class="mu-icon ico-sch" aria-hidden="true"></i>
+        <span class="sr-only">검색</span>
+      </button>
+    </form>
+
+  </div>
+
+  <div class="view-switch" role="tablist" aria-label="목록 보기 방식">
+    <button
+      type="button"
+      class="view-switch-btn is-active"
+      role="tab"
+      id="tab-view-card"
+      aria-controls="panel-view-card"
+      aria-selected="true"
+      data-view="card"
+    >
+      <i class="mu-icon ico-legend" aria-hidden="true"></i> 도서 목록
+    </button>
+    <button
+      type="button"
+      class="view-switch-btn"
+      role="tab"
+      id="tab-view-tree"
+      aria-controls="panel-view-tree"
+      aria-selected="false"
+      data-view="tree"
+    >
+      <i class="mu-icon ico-layer" aria-hidden="true"></i> 지역별 트리
+    </button>
+  </div>
+
+  <div class="sidebar-toolbar">
+    <p id="result-count" class="result-count" aria-live="polite"></p>
+    <button type="button" class="krds-btn xsmall text" data-action="reset-filter">
+      <i class="mu-icon ico-reset" aria-hidden="true"></i>
+      조건 초기화
+    </button>
+  </div>
+
+  <div class="tree-mode-bar" id="tree-mode-bar" hidden>
+    <span class="tree-mode-label">선택</span>
+    <div class="tree-mode-options krds-check-area" role="radiogroup" aria-label="트리 선택 방식">
+      <div class="krds-form-check tree-mode-option">
+        <input type="radio" name="tree-select-mode" id="tree-mode-checkbox" value="checkbox" checked />
+        <label for="tree-mode-checkbox">체크</label>
+      </div>
+      <div class="krds-form-check tree-mode-option">
+        <input type="radio" name="tree-select-mode" id="tree-mode-radio" value="radio" />
+        <label for="tree-mode-radio">라디오</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-main">
+    <div id="panel-view-card" class="view-panel is-active" role="tabpanel" aria-labelledby="tab-view-card">
+      <ul id="island-list" class="island-list"></ul>
+    </div>
+    <div id="panel-view-tree" class="view-panel" role="tabpanel" aria-labelledby="tab-view-tree" hidden>
+      <div id="island-tree" class="island-tree"></div>
+    </div>
+    <div id="island-empty" class="island-empty" hidden>
+      <strong>검색 결과가 없습니다</strong>
+      <p>검색어나 필터를 바꿔 보세요.</p>
+      <button type="button" class="krds-btn small tertiary" data-action="reset-filter">조건 지우기</button>
+    </div>
+  </div>
+
+  <nav class="sidebar-pager" aria-label="목록 페이지">
+    <div id="island-pagination" class="krds-pagination"></div>
+  </nav>
+</aside>

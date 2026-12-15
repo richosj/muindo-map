@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>무인도서 지도 · 화면 유형</title>
+    <meta name="description" content="기본형과 좌측 메뉴형 중 볼 화면을 고릅니다." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css"
+    />
+    <link rel="stylesheet" href="/src/scss/door.scss" />
+  </head>
+  <body>
+    <main class="door">
+      <p class="door-kicker">무인도서 종합정보</p>
+      <h1>화면 유형을 고르세요</h1>
+      <p class="door-lead">같은 지도입니다. 메뉴가 놓이는 자리만 다릅니다.</p>
+
+      <div class="door-grid">
+        <a class="door-card" href="/type1.html">
+          <span class="door-preview preview-type1" aria-hidden="true">
+            <span class="pv-head"></span>
+            <span class="pv-body">
+              <span class="pv-side"></span>
+              <span class="pv-map"></span>
+            </span>
+          </span>
+          <span class="door-copy">
+            <strong>기본형</strong>
+            <span>위쪽 메뉴, 왼쪽 목록. 지금 쓰던 화면입니다.</span>
+          </span>
+        </a>
+
+        <a class="door-card" href="/type2.html">
+          <span class="door-preview preview-type2" aria-hidden="true">
+            <span class="pv-rail">
+              <i></i><i></i><i></i><i class="is-on"></i>
+            </span>
+            <span class="pv-body">
+              <span class="pv-side"></span>
+              <span class="pv-detail"></span>
+              <span class="pv-map"></span>
+            </span>
+          </span>
+          <span class="door-copy">
+            <strong>좌측 메뉴형</strong>
+            <span>메뉴가 화면 왼쪽에 붙고, 그 단추로 목록·트리·현황·안내를 고릅니다.</span>
+          </span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>

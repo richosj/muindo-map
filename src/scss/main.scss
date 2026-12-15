@@ -1,0 +1,135 @@
+@use 'tokens';
+@use 'icons';
+@use 'header';
+@use 'sidebar';
+@use 'tree';
+@use 'detail';
+@use 'map';
+@use 'overlay';
+@use 'type2';
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  color: var(--mu-ink);
+  font-family: 'Pretendard GOV', Pretendard, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  background: var(--mu-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.app-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  background: #e7eef3;
+}
+
+mark {
+  padding: 0 0.1rem;
+  background: #fff3bf;
+  color: inherit;
+}
+
+.app-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2.4rem;
+  z-index: 80;
+  max-width: min(420px, calc(100% - 32px));
+  padding: 12px 16px;
+  border-radius: var(--mu-radius);
+  background: var(--mu-text);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.45;
+  transform: translate(-50%, 12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &.is-on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.krds-modal .btn-close .mu-icon,
+.status-close .mu-icon,
+.all-menu-close .mu-icon {
+  width: 20px;
+  height: 20px;
+}
+
+button,
+a,
+.island-card,
+.tool-btn,
+.tool-zoom button,
+.list-toggle {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-detail-open {
+  overflow: hidden;
+}
+
+@media (max-width: 960px) {
+  .island-card {
+    min-height: 44px;
+  }
+
+  .island-detail,
+  .island-name {
+    min-height: 44px;
+  }
+
+}

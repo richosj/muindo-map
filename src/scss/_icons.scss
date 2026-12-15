@@ -1,0 +1,95 @@
+@mixin mu-icon($name, $size: 20px) {
+  display: inline-block;
+  width: $size;
+  height: $size;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('/icons/#{$name}.svg') center / contain no-repeat;
+  mask: url('/icons/#{$name}.svg') center / contain no-repeat;
+}
+
+.mu-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+
+  &.ico-sch {
+    @include mu-icon(ico_sch);
+  }
+  &.ico-close {
+    @include mu-icon(ico_close);
+  }
+  &.ico-angle {
+    @include mu-icon(ico_angle);
+  }
+  &.ico-plus {
+    @include mu-icon(ico_plus);
+  }
+  &.ico-minus {
+    @include mu-icon(ico_minus);
+  }
+  &.ico-filter {
+    @include mu-icon(ico_filter);
+  }
+  &.ico-flag {
+    @include mu-icon(ico_flag);
+  }
+  &.ico-help {
+    @include mu-icon(ico_help);
+  }
+  &.ico-info {
+    @include mu-icon(ico_information);
+  }
+  &.ico-all {
+    @include mu-icon(ico_all, 22px);
+  }
+  &.ico-go {
+    @include mu-icon(ico_go, 16px);
+  }
+  &.ico-reset {
+    @include mu-icon(ico_reset);
+  }
+  &.ico-view {
+    @include mu-icon(ico_view_mode);
+  }
+  &.ico-my {
+    @include mu-icon(ico_my);
+  }
+  &.ico-global {
+    @include mu-icon(ico_global);
+  }
+  &.ico-layer {
+    @include mu-icon(ico_layer);
+  }
+  &.ico-basemap {
+    @include mu-icon(ico_basemap);
+  }
+  &.ico-extent {
+    @include mu-icon(ico_extent);
+  }
+  &.ico-draw {
+    @include mu-icon(ico_draw);
+  }
+  &.ico-measure {
+    @include mu-icon(ico_measure);
+  }
+  &.ico-legend {
+    @include mu-icon(ico_legend);
+  }
+  &.ico-expand {
+    @include mu-icon(ico_expand);
+  }
+}
+
+.mu-icon.is-back {
+  transform: rotate(90deg);
+}

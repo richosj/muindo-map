@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>무인도서 현황 · 기본형</title>
+    <meta
+      name="description"
+      content="위 메뉴와 왼쪽 목록으로 무인도서를 찾는 기본 화면"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css"
+    />
+  </head>
+  <body data-layout="type1">
+    <div id="krds-skip-link">
+      <a href="#container">본문 바로가기</a>
+    </div>
+
+    <div id="wrap" class="app">
+      <include src="src/partials/masthead.html" />
+      <include src="src/partials/header.html" />
+
+      <div id="container" class="app-body">
+        <div class="side-rail" id="side-rail">
+          <include src="src/partials/sidebar.html" />
+          <include src="src/partials/detail-panel.html" />
+        </div>
+        <include src="src/partials/map-stage.html" />
+        <include src="src/partials/status-panel.html" />
+      </div>
+    </div>
+
+    <include src="src/partials/drawer.html" />
+    <include src="src/partials/modals.html" />
+
+    <div id="toast" class="app-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

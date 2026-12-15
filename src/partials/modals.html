@@ -1,0 +1,295 @@
+<section id="modal_guide" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_guide">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_guide" class="modal-title">무인도서 관리유형</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy">
+            무인도서의 보전 및 관리에 관한 법률에 따라 무인도서는 보전 가치와 이용 가능성에 따라 네 유형으로 나뉩니다.
+            이 화면의 유형 배정은 안내를 위한 표본입니다.
+          </p>
+          <ul class="guide-list">
+            <li>
+              <span class="krds-badge outline-danger">절대보전</span>
+              <p>보전 가치가 매우 높아 출입, 채취, 건축 등 인위적 행위를 원칙적으로 제한하는 도서입니다.</p>
+            </li>
+            <li>
+              <span class="krds-badge outline-warning">준보전</span>
+              <p>보전을 전제로 조사와 제한적 출입처럼 허용된 행위만 할 수 있는 도서입니다.</p>
+            </li>
+            <li>
+              <span class="krds-badge outline-success">이용가능</span>
+              <p>규정된 범위에서 출입과 체험 등 이용이 가능한 도서입니다.</p>
+            </li>
+            <li>
+              <span class="krds-badge outline-information">개발가능</span>
+              <p>관리계획에 따라 개발 행위를 검토할 수 있는 도서입니다.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_help" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_help">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_help" class="modal-title">이용안내</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ol class="help-list">
+            <li>왼쪽 목록에서 도서를 고르거나 지도의 점을 누르면 위치가 맞춰집니다.</li>
+            <li>검색창은 도서명, 관리번호, 지역을 범위로 좁힐 수 있습니다.</li>
+            <li>지도 왼쪽 위의 관리유형과 레이어는 같은 조건을 목록과 지도에 함께 적용합니다.</li>
+            <li>기본형은 <strong>도서정보 → 통계 현황</strong>, 좌측 메뉴형은 <strong>현황통계</strong>에서 검색 결과를 확인합니다.</li>
+            <li><strong>상세보기</strong>에서 도서별 기본정보와 관리기준을 확인합니다.</li>
+          </ol>
+          <p class="detail-copy">슬래시(/) 키로 검색창에 초점을 옮기고, Esc로 열린 메뉴와 패널을 닫을 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_privacy" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_privacy">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_privacy" class="modal-title">개인정보 처리 안내</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy">로그인 정보는 이 브라우저 세션에만 남고 서버로 보내지 않습니다. 검색 이력도 저장하지 않습니다.</p>
+          <p class="detail-copy">내 위치 버튼은 브라우저의 위치 정보만 사용하며, 허용한 동안에만 지도 중심을 옮기는 데 쓰입니다. 좌표는 전송하거나 저장하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_login" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_login">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_login" class="modal-title">로그인</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <form id="login-form" class="auth-fields">
+            <label>아이디
+              <input class="krds-input" name="userId" autocomplete="username" placeholder="아이디를 입력해 주세요" required />
+            </label>
+            <label>비밀번호
+              <input class="krds-input" type="password" name="password" autocomplete="current-password" placeholder="비밀번호를 입력해 주세요" required />
+            </label>
+            <p id="login-error" role="alert" hidden></p>
+            <button type="submit" class="krds-btn medium primary">로그인</button>
+          </form>
+          <div class="auth-links">
+            <button type="button" class="auth-join-link" id="login-to-join">회원가입 바로가기</button>
+            <button type="button" class="auth-join-link is-sub open-modal" data-target="modal_login_guide">로그인 안내</button>
+          </div>
+          <p class="auth-note">체험용 로그인입니다. 이 탭에서 가입한 정보로 이용하세요. 실제 비밀번호는 입력하지 마세요.</p>
+        </div>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_join" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_join">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_join" class="modal-title">회원가입</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <form id="join-form" class="auth-fields">
+            <label>이름
+              <input class="krds-input" name="name" autocomplete="name" required />
+            </label>
+            <label>아이디
+              <input class="krds-input" name="userId" autocomplete="username" required />
+            </label>
+            <label>비밀번호
+              <input class="krds-input" type="password" name="password" autocomplete="new-password" required />
+            </label>
+            <button type="submit" class="krds-btn medium primary">가입하고 로그인</button>
+          </form>
+          <p class="auth-note">체험용 가입입니다. 실제 개인정보와 비밀번호는 입력하지 마세요. 가입 정보는 이 탭을 닫으면 사라집니다.</p>
+        </div>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_login_guide" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_login_guide">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_login_guide" class="modal-title">로그인 안내</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ol class="help-list">
+            <li>로그인 창의 <strong>회원가입 바로가기</strong>를 눌러 체험용 정보를 입력합니다.</li>
+            <li>가입이 끝나면 그 아이디로 로그인된 상태가 됩니다.</li>
+            <li>로그아웃한 뒤에는 같은 탭에서 같은 아이디와 비밀번호로 다시 로그인할 수 있습니다.</li>
+            <li><strong>로그아웃</strong>을 누르면 이 브라우저의 로그인 상태가 지워집니다.</li>
+          </ol>
+          <p class="auth-note">이 화면의 회원 기능은 누리집 구성을 보여 주기 위한 것입니다. 입력값은 서버에 저장되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_law" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_law">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_law" class="modal-title">관련 법령</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy">무인도서의 보전 및 관리에 관한 법률에 따라 무인도서는 절대보전, 준보전, 이용가능, 개발가능으로 나뉩니다.</p>
+          <p class="detail-copy">이 화면의 법령 안내는 템플릿용 요약입니다. 실제 조문과 관리계획 고시는 연결하지 않습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_notice" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_notice">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_notice" class="modal-title">공지사항</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ul class="help-list">
+            <li>2026.12.01 무인도서 현황 지도 화면을 열었습니다.</li>
+            <li>2026.11.18 관리유형 범례 색을 정리했습니다.</li>
+            <li>2026.10.02 회원서비스 안내를 추가했습니다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_archive" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_archive">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_archive" class="modal-title">자료실</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <ul class="help-list">
+            <li>무인도서 관리유형 안내문</li>
+            <li>현황지도 이용 안내</li>
+            <li>개인정보 처리 안내</li>
+          </ul>
+          <p class="auth-note">자료 파일은 이 템플릿에 포함하지 않았습니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>
+
+<section id="modal_faq" class="krds-modal fade" role="dialog" aria-labelledby="tit_modal_faq">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="tit_modal_faq" class="modal-title">자주 묻는 질문</h2>
+      </div>
+      <div class="modal-conts">
+        <div class="conts-area">
+          <p class="detail-copy"><strong>로그인은 꼭 해야 하나요?</strong><br />지도와 목록은 로그인 없이 볼 수 있습니다.</p>
+          <p class="detail-copy"><strong>비밀번호를 잊으면 어떻게 하나요?</strong><br />이 화면은 서버 계정이 없습니다. 로그아웃한 뒤 회원가입으로 다시 만들면 됩니다.</p>
+        </div>
+      </div>
+      <div class="modal-btn btn-wrap">
+        <button type="button" class="krds-btn medium primary close-modal">확인</button>
+      </div>
+      <button type="button" class="krds-btn medium icon btn-close close-modal">
+        <span class="sr-only">닫기</span>
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="modal-back"></div>
+</section>

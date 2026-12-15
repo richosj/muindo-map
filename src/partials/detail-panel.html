@@ -1,0 +1,67 @@
+<aside
+  id="detail-panel"
+  class="detail-panel"
+  hidden
+  aria-hidden="true"
+  aria-labelledby="detail-title"
+>
+  <div class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title" tabindex="-1">
+    <div class="detail-handle" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <header class="detail-head">
+      <button type="button" class="detail-back" data-action="back-detail" aria-label="목록으로">
+        <i class="mu-icon ico-angle is-back" aria-hidden="true"></i>
+        <span>목록</span>
+      </button>
+      <strong class="detail-head-label">상세정보</strong>
+      <button type="button" class="detail-close" data-action="close-detail" aria-label="상세 닫기">
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </header>
+
+    <div class="detail-scroll">
+      <div class="detail-hero">
+        <h2 id="detail-title" class="detail-title">도서 상세</h2>
+        <p id="detail-region" class="detail-region"></p>
+        <div id="detail-badges" class="detail-badges"></div>
+      </div>
+
+      <div class="krds-tab-area layer detail-tabs">
+        <div class="tab line full">
+          <ul role="tablist">
+            <li id="tab_detail_info" class="active" aria-controls="panel_detail_info">
+              <button type="button" class="btn-tab" data-detail-tab="info">
+                기본정보 <i class="sr-only created"> 선택됨</i>
+              </button>
+            </li>
+            <li id="tab_detail_rule" aria-controls="panel_detail_rule">
+              <button type="button" class="btn-tab" data-detail-tab="rule">관리기준</button>
+            </li>
+          </ul>
+        </div>
+        <div class="tab-conts-wrap">
+          <section id="panel_detail_info" class="tab-conts active" aria-labelledby="tab_detail_info">
+            <h3 class="sr-only">기본정보</h3>
+            <dl id="detail-table" class="detail-dl"></dl>
+            <p id="detail-summary" class="detail-summary"></p>
+          </section>
+          <section id="panel_detail_rule" class="tab-conts" aria-labelledby="tab_detail_rule" hidden>
+            <h3 class="sr-only">관리기준</h3>
+            <p id="detail-rule" class="detail-copy"></p>
+            <p id="detail-note" class="detail-copy"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer class="detail-foot">
+      <button type="button" class="krds-btn medium tertiary" data-action="close-detail">닫기</button>
+      <button type="button" class="krds-btn medium primary" id="detail-focus" data-action="focus-detail">
+        지도에서 보기
+      </button>
+    </footer>
+  </div>
+  <button type="button" class="detail-backdrop" data-action="close-detail" aria-label="상세 닫기"></button>
+</aside>

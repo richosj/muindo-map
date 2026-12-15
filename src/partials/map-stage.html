@@ -1,0 +1,244 @@
+<main class="map-stage" id="map-stage" tabindex="-1">
+  <h2 class="sr-only">무인도서 지도</h2>
+
+  <div class="map-filter-bar" role="search" aria-label="지도 필터">
+    <label class="map-filter">
+      <span class="map-filter-key">관리유형</span>
+      <select id="type-filter" class="map-filter-select" title="관리유형">
+        <option value="all">전체</option>
+        <option value="mixed" hidden>선택 유형</option>
+        <option value="absolute">절대보전</option>
+        <option value="semi">준보전</option>
+        <option value="use">이용가능</option>
+        <option value="dev">개발가능</option>
+      </select>
+    </label>
+
+    <label class="map-filter">
+      <span class="map-filter-key">해역</span>
+      <select id="sea-filter" class="map-filter-select" title="해역">
+        <option value="all">전체</option>
+        <option value="서해">서해</option>
+        <option value="남해">남해</option>
+        <option value="동해">동해</option>
+        <option value="제주">제주</option>
+      </select>
+    </label>
+
+    <label class="map-filter">
+      <span class="map-filter-key">면적</span>
+      <select id="area-filter" class="map-filter-select" title="면적">
+        <option value="all">전체</option>
+        <option value="0-10">10ha 미만</option>
+        <option value="10-30">10~30ha</option>
+        <option value="30-100">30~100ha</option>
+        <option value="100+">100ha 이상</option>
+      </select>
+    </label>
+  </div>
+
+  <div id="map" class="map-canvas" role="application" aria-label="무인도서 OpenLayers 지도"></div>
+
+  <aside class="map-legend" id="map-legend" aria-label="무인도서 관리유형 범례">
+    <h3 class="map-legend-title">범례</h3>
+    <ul id="map-legend-list" class="legend-list"></ul>
+  </aside>
+
+  <div class="map-tools" role="toolbar" aria-label="지도 도구">
+    <div class="tool-list">
+      <button type="button" class="tool-btn" id="tool-layer" aria-label="레이어" aria-expanded="false" aria-controls="pop-layer">
+        <span class="tool-ico"><i class="mu-icon ico-layer" aria-hidden="true"></i></span>
+        <span class="tool-name">레이어</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-base" aria-label="배경지도" aria-expanded="false" aria-controls="pop-base">
+        <span class="tool-ico"><i class="mu-icon ico-basemap" aria-hidden="true"></i></span>
+        <span class="tool-name">배경지도</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-home" aria-label="전체지도">
+        <span class="tool-ico"><i class="mu-icon ico-extent" aria-hidden="true"></i></span>
+        <span class="tool-name">전체지도</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-draw" aria-label="그리기" aria-expanded="false" aria-controls="pop-draw">
+        <span class="tool-ico"><i class="mu-icon ico-draw" aria-hidden="true"></i></span>
+        <span class="tool-name">그리기</span>
+      </button>
+      <button type="button" class="tool-btn" id="tool-measure" aria-label="측정" aria-expanded="false" aria-controls="pop-measure">
+        <span class="tool-ico"><i class="mu-icon ico-measure" aria-hidden="true"></i></span>
+        <span class="tool-name">측정</span>
+      </button>
+      <button type="button" class="tool-btn is-active" id="tool-legend" aria-label="범례" aria-expanded="true" aria-controls="map-legend">
+        <span class="tool-ico"><i class="mu-icon ico-legend" aria-hidden="true"></i></span>
+        <span class="tool-name">범례</span>
+      </button>
+    </div>
+
+    <div class="tool-level">
+      <div class="tool-zoom">
+        <button type="button" id="zoom-in" aria-label="지도 확대" title="확대">
+          <i class="mu-icon ico-plus" aria-hidden="true"></i>
+        </button>
+        <div
+          class="zoom-ladder"
+          id="zoom-ladder"
+          role="slider"
+          aria-label="지도 레벨"
+          aria-valuemin="6"
+          aria-valuemax="16"
+          aria-valuenow="7"
+          tabindex="0"
+        ></div>
+        <p class="zoom-readout">
+          <span class="zoom-level" id="zoom-level">7</span>
+          <span>레벨</span>
+        </p>
+        <button type="button" id="zoom-out" aria-label="지도 축소" title="축소">
+          <i class="mu-icon ico-minus" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="tool-btn" id="tool-reset" aria-label="초기화">
+      <span class="tool-ico"><i class="mu-icon ico-reset" aria-hidden="true"></i></span>
+      <span class="tool-name">초기화</span>
+    </button>
+  </div>
+
+  <section id="pop-base" class="map-pop tool-picker" hidden aria-labelledby="pop-base-title">
+    <div class="picker-head">
+      <h3 id="pop-base-title">배경지도</h3>
+      <button type="button" id="close-base" aria-label="배경지도 닫기">
+        <i class="mu-icon ico-close" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="picker-grid" role="radiogroup" aria-labelledby="pop-base-title">
+      <label class="picker-option">
+        <input type="radio" name="basemap" id="base-light" value="light" checked />
+        <span class="picker-card">
+          <span class="basemap-preview"><img alt="" loading="lazy" /></span>
+          밝은 지도
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="basemap" id="base-street" value="street" />
+        <span class="picker-card">
+          <span class="basemap-preview"><img alt="" loading="lazy" /></span>
+          일반 지도
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="basemap" id="base-satellite" value="satellite" />
+        <span class="picker-card">
+          <span class="basemap-preview"><img alt="" loading="lazy" /></span>
+          위성 지도
+        </span>
+      </label>
+    </div>
+    <small class="basemap-credit">© OpenStreetMap contributors · Tiles © Esri</small>
+  </section>
+
+  <section id="pop-layer" class="map-pop tool-picker" hidden aria-labelledby="pop-layer-title">
+    <div class="picker-head">
+      <h3 id="pop-layer-title">표시 레이어</h3>
+      <span id="layer-count" role="status"></span>
+      <button type="button" aria-label="레이어 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <div class="picker-grid" id="layer-checks" role="group" aria-labelledby="pop-layer-title" aria-describedby="layer-help"></div>
+    <div class="layer-actions">
+      <span id="layer-help">1개 이상 선택하세요.</span>
+      <button type="button" data-action="layers-all">전체 선택</button>
+    </div>
+  </section>
+
+  <section id="pop-legend" class="map-pop" hidden aria-labelledby="pop-legend-title">
+    <h3 id="pop-legend-title">지도 범례</h3>
+    <ul id="legend-list" class="legend-list"></ul>
+    <p class="pop-note">색은 무인도서 관리유형을 나타냅니다.</p>
+  </section>
+
+  <section id="pop-draw" class="map-pop tool-picker" data-sketch="draw" hidden aria-labelledby="pop-draw-title">
+    <div class="picker-head">
+      <h3 id="pop-draw-title">그리기</h3>
+      <button type="button" aria-label="그리기 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <div class="picker-grid" role="radiogroup" aria-labelledby="pop-draw-title" aria-describedby="draw-help">
+      <label class="picker-option">
+        <input type="radio" name="draw-kind" id="draw-point" value="point" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 100 72" aria-hidden="true">
+            <circle cx="50" cy="36" r="16" fill="currentColor" opacity=".15" stroke="none" />
+            <circle cx="50" cy="36" r="8" fill="currentColor" stroke="white" />
+          </svg>
+          점
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="draw-kind" id="draw-line" value="line" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 100 72" aria-hidden="true">
+            <path d="M18 51 37 20 55 48 76 30" fill="none" />
+            <circle cx="18" cy="51" r="4" /><circle cx="37" cy="20" r="4" />
+            <circle cx="55" cy="48" r="4" /><circle cx="76" cy="30" r="4" />
+          </svg>
+          선
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="draw-kind" id="draw-polygon" value="polygon" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 100 72" aria-hidden="true">
+            <path d="M19 47 38 14 78 30 63 58Z" fill="currentColor" fill-opacity=".2" />
+            <circle cx="19" cy="47" r="4" /><circle cx="38" cy="14" r="4" />
+            <circle cx="78" cy="30" r="4" /><circle cx="63" cy="58" r="4" />
+          </svg>
+          면
+        </span>
+      </label>
+    </div>
+    <p class="sketch-help" id="draw-help" aria-live="polite">그릴 도형을 선택한 뒤 지도를 눌러 주세요.</p>
+    <div class="sketch-actions">
+      <button type="button" data-action="clear-sketch"><i class="mu-icon ico-reset" aria-hidden="true"></i>도형 지우기</button>
+      <button type="button" data-action="stop-sketch" disabled>그리기 종료</button>
+    </div>
+  </section>
+
+  <section id="pop-measure" class="map-pop tool-picker" data-sketch="measure" hidden aria-labelledby="pop-measure-title">
+    <div class="picker-head">
+      <h3 id="pop-measure-title">측정</h3>
+      <button type="button" aria-label="측정 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
+    <div class="picker-grid" role="radiogroup" aria-labelledby="pop-measure-title" aria-describedby="measure-help">
+      <label class="picker-option">
+        <input type="radio" name="measure-kind" id="measure-distance" value="distance" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 120 72" aria-hidden="true">
+            <path d="M22 42H98M22 34V50M98 34V50M41 42V48M60 42V51M79 42V48" />
+            <text x="60" y="32">m</text>
+          </svg>
+          거리
+        </span>
+      </label>
+      <label class="picker-option">
+        <input type="radio" name="measure-kind" id="measure-area" value="area" />
+        <span class="picker-card">
+          <svg class="sketch-preview" viewBox="0 0 120 72" aria-hidden="true">
+            <path d="M25 52 36 17 83 17 94 52Z" fill="currentColor" fill-opacity=".16" />
+            <circle cx="25" cy="52" r="3.5" /><circle cx="36" cy="17" r="3.5" />
+            <circle cx="83" cy="17" r="3.5" /><circle cx="94" cy="52" r="3.5" />
+            <text x="60" y="41">m²</text>
+          </svg>
+          면적
+        </span>
+      </label>
+    </div>
+    <p class="sketch-help" id="measure-help" aria-live="polite">거리 또는 면적을 선택한 뒤 지도를 눌러 주세요.</p>
+    <div class="sketch-actions">
+      <button type="button" data-action="clear-sketch"><i class="mu-icon ico-reset" aria-hidden="true"></i>측정 지우기</button>
+      <button type="button" data-action="stop-sketch" disabled>측정 종료</button>
+    </div>
+  </section>
+
+  <button type="button" class="list-toggle" data-action="open-list">
+    <i class="mu-icon ico-expand" aria-hidden="true"></i>
+    목록 <span id="list-toggle-count"></span>
+  </button>
+</main>

@@ -1,0 +1,52 @@
+<article class="coast-doc" aria-label="해역정보">
+  <div class="coast-tabbar" role="tablist" aria-label="해역정보 탭">
+    <button type="button" class="is-on" role="tab" aria-selected="true" data-doc-tab="sea-intro">해역안내</button>
+    <button type="button" role="tab" aria-selected="false" data-doc-tab="sea-pick">해역별 도서</button>
+  </div>
+  <div class="coast-doc-body" data-doc-panel="sea-intro">
+    <h2>해역정보</h2>
+    <p>표본 도서를 서해, 남해, 동해, 제주로 나눠 지도에 올립니다. 해역을 고르면 해당 범위로 지도가 맞춰집니다.</p>
+    <table class="coast-table">
+      <caption class="sr-only">해역 구분</caption>
+      <thead>
+        <tr>
+          <th scope="col">해역</th>
+          <th scope="col">범위</th>
+          <th scope="col">보는 법</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">서해</th>
+          <td>충남·전북·전남 서부</td>
+          <td>도서 목록에서 해역 열로 확인</td>
+        </tr>
+        <tr>
+          <th scope="row">남해</th>
+          <td>전남·경남 남부</td>
+          <td>도서 목록에서 해역 열로 확인</td>
+        </tr>
+        <tr>
+          <th scope="row">동해</th>
+          <td>강원·경북 동부</td>
+          <td>도서 목록에서 해역 열로 확인</td>
+        </tr>
+        <tr>
+          <th scope="row">제주</th>
+          <td>제주 연안</td>
+          <td>도서 목록에서 해역 열로 확인</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="coast-doc-body" data-doc-panel="sea-pick" hidden>
+    <h2>해역별 도서</h2>
+    <p>해역을 누르면 목록과 지도가 그 해역으로 바뀝니다.</p>
+    <ul class="member-board">
+      <li><button type="button" data-menu="sea" data-value="서해">서해</button></li>
+      <li><button type="button" data-menu="sea" data-value="남해">남해</button></li>
+      <li><button type="button" data-menu="sea" data-value="동해">동해</button></li>
+      <li><button type="button" data-menu="sea" data-value="제주">제주</button></li>
+    </ul>
+  </div>
+</article>
