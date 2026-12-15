@@ -433,7 +433,7 @@
     mask: var(--svc-icon) center / contain no-repeat;
   }
 
-  &[href='/'] {
+  &[href='index.html'] {
     --svc-icon: url('/icons/ico_view_mode.svg');
   }
 
