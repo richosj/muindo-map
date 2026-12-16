@@ -4,13 +4,9 @@
       <div class="inner">
         <div class="header-branding">
           <h1 class="logo app-logo">
-            <a href="#map" data-action="home">
+            <a href="#map" data-action="home" aria-label="무인도서 종합정보 홈">
               <img class="app-logo-krds" src="/icons/ico_logo_krds.svg" width="114" height="36" alt="KRDS" />
-              <img class="app-logo-mark" src="/logo-mark.svg" width="36" height="36" alt="" />
-              <span class="app-logo-lockup">
-                <span class="app-logo-text">무인도서</span>
-                <span class="app-logo-sub">종합정보</span>
-              </span>
+              <span class="sr-only">무인도서 종합정보</span>
             </a>
           </h1>
 
@@ -18,15 +14,15 @@
             <div class="inner">
               <ul class="gnb-menu">
                 <li>
-                  <button type="button" class="gnb-main-trigger" data-trigger="gnb">소개</button>
+                  <button type="button" class="gnb-main-trigger is-dropdown" data-trigger="gnb">소개</button>
                   <div class="gnb-toggle-wrap">
                     <div class="gnb-main-list">
                       <div class="gnb-sub-list single-list">
                         <div class="gnb-sub-content">
                           <ul>
-                            <li><button type="button" class="gnb-sub-trigger is-link open-modal" data-target="modal_help">지도 이용방법</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link open-modal" data-target="modal_guide">관리유형</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link open-modal" data-target="modal_law">관련 법령</button></li>
+                            <li><a href="#" class="open-modal" data-target="modal_help">지도 이용방법</a></li>
+                            <li><a href="#" class="open-modal" data-target="modal_guide">관리유형</a></li>
+                            <li><a href="#" class="open-modal" data-target="modal_law">관련 법령</a></li>
                           </ul>
                         </div>
                       </div>
@@ -34,16 +30,16 @@
                   </div>
                 </li>
                 <li>
-                  <button type="button" class="gnb-main-trigger is-current" data-trigger="gnb" aria-current="page">도서정보</button>
+                  <button type="button" class="gnb-main-trigger is-dropdown" data-trigger="gnb">도서정보</button>
                   <div class="gnb-toggle-wrap">
                     <div class="gnb-main-list">
                       <div class="gnb-sub-list single-list">
                         <div class="gnb-sub-content">
                           <ul>
-                            <li><button type="button" class="gnb-sub-trigger is-link" data-menu="map">현황지도</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link" data-menu="list">도서 목록</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link" data-menu="tree">지역별 트리</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link" data-menu="status">통계 현황</button></li>
+                            <li><a href="#" data-menu="map">현황지도</a></li>
+                            <li><a href="#" data-menu="list">도서 목록</a></li>
+                            <li><a href="#" data-menu="tree">지역별 트리</a></li>
+                            <li><a href="#" data-menu="status">통계 현황</a></li>
                           </ul>
                         </div>
                       </div>
@@ -51,15 +47,15 @@
                   </div>
                 </li>
                 <li>
-                  <button type="button" class="gnb-main-trigger" data-trigger="gnb">알림마당</button>
+                  <button type="button" class="gnb-main-trigger is-dropdown" data-trigger="gnb">알림마당</button>
                   <div class="gnb-toggle-wrap">
                     <div class="gnb-main-list">
                       <div class="gnb-sub-list single-list">
                         <div class="gnb-sub-content">
                           <ul>
-                            <li><button type="button" class="gnb-sub-trigger is-link open-modal" data-target="modal_notice">공지사항</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link open-modal" data-target="modal_archive">자료실</button></li>
-                            <li><button type="button" class="gnb-sub-trigger is-link open-modal" data-target="modal_faq">자주 묻는 질문</button></li>
+                            <li><a href="#" class="open-modal" data-target="modal_notice">공지사항</a></li>
+                            <li><a href="#" class="open-modal" data-target="modal_archive">자료실</a></li>
+                            <li><a href="#" class="open-modal" data-target="modal_faq">자주 묻는 질문</a></li>
                           </ul>
                         </div>
                       </div>
@@ -67,16 +63,16 @@
                   </div>
                 </li>
                 <li>
-                  <button type="button" class="gnb-main-trigger" data-trigger="gnb">회원서비스</button>
+                  <button type="button" class="gnb-main-trigger is-dropdown" data-trigger="gnb">회원서비스</button>
                   <div class="gnb-toggle-wrap">
                     <div class="gnb-main-list">
                       <div class="gnb-sub-list single-list">
                         <div class="gnb-sub-content">
                           <ul>
-                            <li data-auth-guest><button type="button" class="gnb-sub-trigger is-link open-modal" data-auth="login" data-target="modal_login">로그인</button></li>
-                            <li data-auth-user hidden><button type="button" class="gnb-sub-trigger is-link" data-auth="logout">로그아웃</button></li>
-                            <li data-auth-guest><button type="button" class="gnb-sub-trigger is-link open-modal" data-auth="login-guide" data-target="modal_login_guide">로그인 안내</button></li>
-                            <li data-auth-guest><button type="button" class="gnb-sub-trigger is-link open-modal" data-auth="join" data-target="modal_join">회원가입</button></li>
+                            <li data-auth-guest><a href="#" class="open-modal" data-auth="login" data-target="modal_login">로그인</a></li>
+                            <li data-auth-user hidden><a href="#" data-auth="logout">로그아웃</a></li>
+                            <li data-auth-guest><a href="#" class="open-modal" data-auth="login-guide" data-target="modal_login_guide">로그인 안내</a></li>
+                            <li data-auth-guest><a href="#" class="open-modal" data-auth="join" data-target="modal_join">회원가입</a></li>
                           </ul>
                         </div>
                       </div>
@@ -140,35 +136,35 @@
             <div class="gnb-sub-list" id="mGnb-anchor1">
               <h2 class="sub-title">소개</h2>
               <ul>
-                <li><button type="button" class="gnb-sub-trigger open-modal" data-target="modal_help">지도 이용방법</button></li>
-                <li><button type="button" class="gnb-sub-trigger open-modal" data-target="modal_guide">관리유형</button></li>
-                <li><button type="button" class="gnb-sub-trigger open-modal" data-target="modal_law">관련 법령</button></li>
+                <li><a href="#" class="gnb-sub-trigger open-modal" data-target="modal_help">지도 이용방법</a></li>
+                <li><a href="#" class="gnb-sub-trigger open-modal" data-target="modal_guide">관리유형</a></li>
+                <li><a href="#" class="gnb-sub-trigger open-modal" data-target="modal_law">관련 법령</a></li>
               </ul>
             </div>
             <div class="gnb-sub-list" id="mGnb-anchor2">
               <h2 class="sub-title">도서정보</h2>
               <ul>
-                <li><button type="button" class="gnb-sub-trigger" data-menu="map">현황지도</button></li>
-                <li><button type="button" class="gnb-sub-trigger" data-menu="list">도서 목록</button></li>
-                <li><button type="button" class="gnb-sub-trigger" data-menu="tree">지역별 트리</button></li>
-                <li><button type="button" class="gnb-sub-trigger" data-menu="status">통계 현황</button></li>
+                <li><a href="#" class="gnb-sub-trigger" data-menu="map">현황지도</a></li>
+                <li><a href="#" class="gnb-sub-trigger" data-menu="list">도서 목록</a></li>
+                <li><a href="#" class="gnb-sub-trigger" data-menu="tree">지역별 트리</a></li>
+                <li><a href="#" class="gnb-sub-trigger" data-menu="status">통계 현황</a></li>
               </ul>
             </div>
             <div class="gnb-sub-list" id="mGnb-anchor3">
               <h2 class="sub-title">알림마당</h2>
               <ul>
-                <li><button type="button" class="gnb-sub-trigger open-modal" data-target="modal_notice">공지사항</button></li>
-                <li><button type="button" class="gnb-sub-trigger open-modal" data-target="modal_archive">자료실</button></li>
-                <li><button type="button" class="gnb-sub-trigger open-modal" data-target="modal_faq">자주 묻는 질문</button></li>
+                <li><a href="#" class="gnb-sub-trigger open-modal" data-target="modal_notice">공지사항</a></li>
+                <li><a href="#" class="gnb-sub-trigger open-modal" data-target="modal_archive">자료실</a></li>
+                <li><a href="#" class="gnb-sub-trigger open-modal" data-target="modal_faq">자주 묻는 질문</a></li>
               </ul>
             </div>
             <div class="gnb-sub-list" id="mGnb-anchor4">
               <h2 class="sub-title">회원서비스</h2>
               <ul>
-                <li data-auth-guest><button type="button" class="gnb-sub-trigger open-modal" data-auth="login" data-target="modal_login">로그인</button></li>
-                <li data-auth-user hidden><button type="button" class="gnb-sub-trigger" data-auth="logout">로그아웃</button></li>
-                <li data-auth-guest><button type="button" class="gnb-sub-trigger open-modal" data-auth="login-guide" data-target="modal_login_guide">로그인 안내</button></li>
-                <li data-auth-guest><button type="button" class="gnb-sub-trigger open-modal" data-auth="join" data-target="modal_join">회원가입</button></li>
+                <li data-auth-guest><a href="#" class="gnb-sub-trigger open-modal" data-auth="login" data-target="modal_login">로그인</a></li>
+                <li data-auth-user hidden><a href="#" class="gnb-sub-trigger" data-auth="logout">로그아웃</a></li>
+                <li data-auth-guest><a href="#" class="gnb-sub-trigger open-modal" data-auth="login-guide" data-target="modal_login_guide">로그인 안내</a></li>
+                <li data-auth-guest><a href="#" class="gnb-sub-trigger open-modal" data-auth="join" data-target="modal_join">회원가입</a></li>
               </ul>
             </div>
           </div>

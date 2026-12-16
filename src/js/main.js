@@ -94,11 +94,11 @@ function chooseIsland(id, { fly = true, popup = true, detail = false } = {}) {
   const index = filteredIslands().findIndex((item) => item.id === id)
   filters.page = Math.floor(index / PAGE_SIZE) + 1
   applyFilters()
-  // 목록/마커 선택 → 지도 이동 + 팝업
+  // applyFilters → syncMarkers가 팝업을 닫으므로, 상세가 아닐 때만 다시 연다
   focusIsland(island, { popup: popup && !detail, fly })
-  // 상세정보 → 2차 패널 (PC: 목록 옆 / 모바일: 목록 위 전체폭)
   if (detail) {
     openDetail(id)
+    window.setTimeout(refreshMapSize, 280)
   } else if (!desktopQuery.matches) {
     // 모바일에서 목록만 고르면 지도·팝업이 보이게 목록을 닫는다
     toggleList(false)
@@ -347,7 +347,15 @@ function toggleMasthead(button) {
 }
 
 function closePortalMenu() {
-  document.querySelectorAll('.krds-main-menu .gnb-main-trigger.active').forEach((trigger) => trigger.click())
+  document.querySelectorAll('.krds-main-menu .gnb-main-trigger.active').forEach((trigger) => {
+    trigger.classList.remove('active')
+    trigger.setAttribute('aria-expanded', 'false')
+  })
+  document.querySelectorAll('.krds-main-menu .gnb-toggle-wrap.is-open').forEach((wrap) => {
+    wrap.classList.remove('is-open')
+  })
+  document.querySelector('.gnb-backdrop')?.classList.remove('active')
+  document.body.classList.remove('is-gnb-web', 'hasScrollY')
   const mobile = document.querySelector('#mobile-nav')
   if (mobile?.classList.contains('is-open')) document.querySelector('#close-nav')?.click()
 }
@@ -526,6 +534,9 @@ function bind() {
   })
 
   document.addEventListener('click', (event) => {
+    const portalLink = event.target.closest('.krds-main-menu a[href="#"], #mobile-nav a[href="#"]')
+    if (portalLink) event.preventDefault()
+
     const menuItem = event.target.closest('[data-menu]')
     if (menuItem) {
       const menu = menuItem.dataset.menu
@@ -583,7 +594,10 @@ function bind() {
       if (!desktopQuery.matches) toggleList(false)
       fitIslands(filteredIslands())
     }
-    if (event.target.closest('.open-modal')) toggleDrawer(false)
+    if (event.target.closest('.open-modal')) {
+      toggleDrawer(false)
+      window.setTimeout(closePortalMenu, 0)
+    }
     if (action === 'reset-filter') resetAll()
     if (action === 'drawer') toggleDrawer()
     if (action === 'close-drawer') toggleDrawer(false)

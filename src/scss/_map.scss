@@ -792,6 +792,8 @@
 }
 
 .ol-popup {
+  /* OL Overlay(positioning: bottom-center)가 컨테이너 transform으로 맞춤.
+     여기 또 translate 하면 마커와 어긋난 고정 오프셋처럼 보임 */
   position: relative;
   min-width: 220px;
   max-width: 272px;
@@ -801,7 +803,7 @@
   background: #fff;
   box-shadow: 0 16px 36px rgba(21, 32, 51, 0.16);
   line-height: 1.45;
-  transform: translate(-50%, -100%);
+  transform: none;
 }
 
 .ol-popup::after {

@@ -49,9 +49,15 @@
   z-index: 70;
   flex: none;
   height: auto;
+  overflow: visible;
   background: #fff;
   border-bottom: 1px solid #e7ebf0;
-  box-shadow: 0 8px 20px rgba(21, 32, 51, 0.04);
+  box-shadow: none;
+}
+
+#krds-header.app-header .header-in {
+  position: relative;
+  overflow: visible;
 }
 
 #krds-header.app-header .header-in,
@@ -62,30 +68,35 @@
 
 #krds-header.app-header .header-container .inner {
   max-width: none;
+  width: 100%;
   padding: 0;
   margin: 0;
 }
 
 #krds-header.app-header .header-branding {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 80px);
+  column-gap: 16px;
   min-height: 72px;
   padding: 0 24px;
+  overflow: visible;
 }
 
 #krds-header.app-header .app-logo.logo {
   display: inline-flex;
+  justify-self: start;
   width: auto;
   height: auto;
   margin: 0;
+  min-width: 0;
 
   a {
     display: inline-flex !important;
     align-items: center;
-    gap: 10px;
     width: auto !important;
     height: auto !important;
+    max-width: 100%;
     background-image: none !important;
     background: none !important;
     color: var(--mu-ink);
@@ -94,57 +105,19 @@
 }
 
 .app-logo-krds {
-  display: none;
+  display: block;
   height: 36px;
   width: auto;
-}
-
-.app-logo-mark {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  display: block;
-  border-radius: 11px;
-}
-
-.app-logo-lockup {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  min-width: 0;
-}
-
-.app-logo-text {
-  position: static !important;
-  width: auto !important;
-  height: auto !important;
-  margin: 0 !important;
-  overflow: visible !important;
-  clip: auto !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-  color: #142033;
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-}
-
-.app-logo-sub {
-  color: #164978;
-  font-size: 22px;
-  font-weight: 700;
-  white-space: nowrap;
-  letter-spacing: -0.04em;
-  line-height: 1.2;
+  max-width: min(114px, 28vw);
 }
 
 #krds-header.app-header .header-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  justify-self: end;
   gap: 4px;
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .header-member {
@@ -277,142 +250,135 @@
   display: none;
 }
 
+/* 로고 · GNB · 액션 한 줄. GNB는 헤더 정중앙 */
 #krds-header.app-header .krds-main-menu {
-  display: block;
-  flex: 1;
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
   min-width: 0;
+  z-index: 80;
+  overflow: visible;
+  background: transparent;
   border: 0;
 }
 
 #krds-header.app-header .krds-main-menu > .inner {
+  width: auto;
   max-width: none;
+  margin: 0;
   padding: 0;
+  overflow: visible;
 }
 
 #krds-header.app-header .krds-main-menu .gnb-menu {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: clamp(2px, 1vw, 24px);
-  height: 72px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+  justify-content: center;
+  flex-wrap: nowrap;
+  overflow: visible;
 
-#krds-header.app-header .gnb-menu > li {
-  position: relative;
-}
-
-#krds-header.app-header .krds-main-menu .gnb-main-trigger {
-  position: relative;
-  height: 72px;
-  min-height: 40px;
-  padding: 0 clamp(8px, 1.2vw, 22px);
-  border-radius: 0;
-  color: #243044;
-  font-size: 17px;
-  white-space: nowrap;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-}
-
-#krds-header.app-header .krds-main-menu .gnb-main-trigger.active,
-#krds-header.app-header .krds-main-menu .gnb-main-trigger:hover {
-  background: #f3f6fb;
-  color: #0b50d0;
-}
-
-#krds-header.app-header .krds-main-menu .gnb-main-trigger.is-current {
-  box-shadow: inset 0 -4px var(--mu-primary-strong);
-  color: #0b50d0;
-}
-
-#krds-header.app-header .gnb-toggle-wrap {
-  top: 100% !important;
-  left: 0 !important;
-  width: 220px !important;
-  min-width: 220px;
-  margin: 0 !important;
-  padding: 8px;
-  border: 1px solid #e7ebf0;
-  border-radius: 0 0 8px 8px;
-  background: #fff;
-  box-shadow: 0 16px 36px rgba(21, 32, 51, 0.14);
-  z-index: 90;
-}
-
-#krds-header.app-header .gnb-toggle-wrap .gnb-main-list {
-  max-width: none;
-  margin: 0;
-}
-
-#krds-header.app-header .gnb-sub-list.single-list {
-  position: static !important;
-  display: block !important;
-  min-height: 0 !important;
-  width: auto !important;
-  padding: 0 !important;
-}
-
-#krds-header.app-header .gnb-sub-content > ul,
-#krds-header.app-header .gnb-sub-list.single-list .gnb-sub-content ul {
-  display: flex !important;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li::before,
-  li::marker {
-    display: none !important;
-    content: none !important;
+  > li {
+    position: relative;
   }
 }
 
-#krds-header.app-header .gnb-sub-split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #eef1f5;
+#krds-header.app-header .krds-main-menu .gnb-main-trigger {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
 }
 
-#krds-header.app-header .gnb-sub-label {
-  margin: 0 0 4px;
-  padding: 0 10px;
-  color: #8b95a1;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+#krds-header.app-header .krds-main-menu .gnb-toggle-wrap {
+  top: calc(100% - 1px);
+  left: 0;
+  right: auto;
+  width: max-content;
+  min-width: 18rem;
+  max-width: min(28rem, calc(100vw - 32px));
+  margin-top: 0;
+  z-index: 90;
+  overflow: visible;
+  border: 1px solid var(--krds-light-color-divider-gray-light, #d8dde5);
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(21, 32, 51, 0.12);
 }
 
-#krds-header.app-header .gnb-sub-list button.gnb-sub-trigger,
-#krds-header.app-header .gnb-sub-list button.is-link {
+#krds-header.app-header .krds-main-menu .gnb-main-list {
+  max-width: none;
+  width: auto;
+  margin: 0;
+  padding: 8px;
+}
+
+#krds-header.app-header .krds-main-menu .gnb-sub-list.single-list {
+  display: block;
+  position: static;
+  padding: 0;
+}
+
+#krds-header.app-header .krds-main-menu .gnb-sub-content {
+  width: auto;
+}
+
+#krds-header.app-header .krds-main-menu .gnb-sub-list.single-list .gnb-sub-content > ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  grid-template-columns: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#krds-header.app-header .krds-main-menu .gnb-sub-content > ul > li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &::before {
+    content: none !important;
+    display: none !important;
+  }
+}
+
+#krds-header.app-header .krds-main-menu .gnb-sub-content a {
   display: flex;
   align-items: center;
   width: 100%;
   min-height: 40px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: #243044;
-  font-size: 14px;
-  font-weight: 650;
-  text-align: left;
-  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  white-space: nowrap;
 
+  &::before,
   &::after {
-    display: none;
+    content: none !important;
+    display: none !important;
   }
 
-  &:hover {
-    background: #f3f6fb;
+  &:hover,
+  &:focus-visible {
+    background: #edf2f7;
     color: #0b50d0;
   }
+}
+
+#krds-header.app-header .gnb-sub-content a.open-modal,
+#krds-header.app-header .gnb-sub-content a[data-menu],
+#krds-header.app-header .gnb-sub-content a[data-auth] {
+  cursor: pointer;
 }
 
 #mobile-nav .gnb-service-menu {
@@ -471,10 +437,15 @@
 
 @media (max-width: 1023px) {
   #krds-header.app-header .header-branding {
+    display: flex;
     gap: 8px;
     min-height: 58px;
     padding-right: 8px;
     padding-left: 14px;
+  }
+
+  #krds-header.app-header .header-actions {
+    margin-left: auto;
   }
 
   #krds-header.app-header .btn-navi.all {
@@ -493,12 +464,9 @@
     display: none;
   }
 
-  .app-logo-text {
-    font-size: 18px;
-  }
-
-  .app-logo-sub {
-    display: none;
+  .app-logo-krds {
+    height: 30px;
+    max-width: min(100px, 36vw);
   }
 }
 
@@ -510,7 +478,11 @@
     padding: 0 8px;
     font-size: 13px;
   }
-  .app-logo-mark { width: 32px; height: 32px; }
+
+  .app-logo-krds {
+    height: 28px;
+    max-width: min(88px, 34vw);
+  }
 }
 
 @media (max-width: 960px) {

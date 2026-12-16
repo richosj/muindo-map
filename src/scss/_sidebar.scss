@@ -29,30 +29,8 @@
 
 .sidebar-head {
   flex: none;
-  padding: 20px;
+  padding: 16px 20px;
   background: #12365c;
-}
-
-.sidebar-intro {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 0 14px;
-
-  strong {
-    color: #fff;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1.25;
-  }
-
-  span {
-    color: #d4e8ff;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.45;
-  }
 }
 
 .search-combo {
@@ -521,7 +499,7 @@
     background: #fff;
   }
 
-  .sidebar-intro, .sheet-label {
+  .sheet-label {
     display: none;
   }
 
