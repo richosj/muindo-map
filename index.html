@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>무인도서 지도 · 화면 유형</title>
-    <meta name="description" content="기본형과 좌측 메뉴형 중 볼 화면을 고릅니다." />
+    <title>KRDS 지도 · 화면 유형</title>
+    <meta name="description" content="KRDS 지도의 기본형, 좌측 메뉴형, 검색 패널형 중 볼 화면을 고릅니다." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
       rel="stylesheet"
@@ -14,14 +14,13 @@
   </head>
   <body>
     <main class="door">
-      <p class="door-kicker">무인도서 종합정보</p>
+      <p class="door-kicker">KRDS 종합정보</p>
       <h1>화면 유형을 고르세요</h1>
-      <p class="door-lead">같은 지도입니다. 메뉴가 놓이는 자리만 다릅니다.</p>
+      <p class="door-lead">같은 도서 정보를 세 가지 화면에서 볼 수 있습니다.</p>
 
       <div class="door-grid">
         <a class="door-card" href="type1.html">
           <span class="door-preview preview-type1" aria-hidden="true">
-            <span class="pv-head"></span>
             <span class="pv-body">
               <span class="pv-side"></span>
               <span class="pv-map"></span>
@@ -29,14 +28,14 @@
           </span>
           <span class="door-copy">
             <strong>기본형</strong>
-            <span>위쪽 메뉴, 왼쪽 목록. 지금 쓰던 화면입니다.</span>
+            <span>왼쪽 목록에서 도서를 찾고 지도에서 관리유형, 해역, 면적을 선택합니다.</span>
           </span>
         </a>
 
         <a class="door-card" href="type2.html">
           <span class="door-preview preview-type2" aria-hidden="true">
             <span class="pv-rail">
-              <i></i><i></i><i></i><i class="is-on"></i>
+              <i class="is-on"></i><i></i>
             </span>
             <span class="pv-body">
               <span class="pv-side"></span>
@@ -46,7 +45,18 @@
           </span>
           <span class="door-copy">
             <strong>좌측 메뉴형</strong>
-            <span>메뉴가 화면 왼쪽에 붙고, 그 단추로 목록·트리·현황·안내를 고릅니다.</span>
+            <span>왼쪽 메뉴에서 도서 목록과 지역별 트리를 전환합니다.</span>
+          </span>
+        </a>
+        <a class="door-card" href="type3.html">
+          <span class="door-preview preview-type3" aria-hidden="true">
+            <span class="pv-map">
+              <span class="pv-search"><i></i><i></i><i></i></span>
+            </span>
+          </span>
+          <span class="door-copy">
+            <strong>검색 패널형</strong>
+            <span>지도 위 검색창에서 조건을 고르고 목록과 상세정보를 나란히 봅니다.</span>
           </span>
         </a>
       </div>

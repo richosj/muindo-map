@@ -292,7 +292,7 @@ export function renderTree() {
 
   const root = buildTree(islands)
   if (treeState.expanded.size <= 1) ensureDefaultExpanded(root)
-  host.innerHTML = `<ul class="tree-root" role="tree" aria-label="무인도서 트리">${renderNode(root, { isRoot: true, isLast: true })}</ul>`
+  host.innerHTML = `<ul class="tree-root" role="tree" aria-label="KRDS 트리">${renderNode(root, { isRoot: true, isLast: true })}</ul>`
 
   document.querySelectorAll('input[name="tree-select-mode"]').forEach((input) => {
     input.checked = input.value === treeState.mode

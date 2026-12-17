@@ -53,6 +53,7 @@ export default defineConfig({
         door: resolve(root, 'index.html'),
         type1: resolve(root, 'type1.html'),
         type2: resolve(root, 'type2.html'),
+        type3: resolve(root, 'type3.html'),
       },
     },
   },

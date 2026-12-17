@@ -30,6 +30,7 @@ export const TYPES = {
 }
 
 export const TYPE_ORDER = ['absolute', 'semi', 'use', 'dev']
+export const SEA_ORDER = ['서해', '남해', '동해', '제주']
 
 export const ISLANDS = [
   {

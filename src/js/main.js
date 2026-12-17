@@ -4,6 +4,9 @@ import '../scss/main.scss'
 import 'krds-uiux/resources/cdn/krds.min.js'
 
 import { TYPE_ORDER, islandById } from './data.js'
+import { bindFinder } from './type3.js'
+import { bindCategories } from './categories.js'
+import { bindLayers } from './layers.js'
 import {
   PAGE_SIZE,
   filters,
@@ -11,6 +14,7 @@ import {
   renderList,
   selectIsland,
   setListView,
+  setSea,
   setTypes,
 } from './list.js'
 import {
@@ -23,7 +27,7 @@ import {
   toggleTreeCheck,
   treeState,
 } from './tree.js'
-import { basemapPreviewUrl, bindZoomLadder, clearSketch, countInView, fitIslands, focusIsland, frameKorea, initMap, refreshMapSize, resetMapView, setBasemap, startSketch, stopSketch, syncMarkers, zoomBy } from './map.js'
+import { basemapPreviewUrl, bindZoomLadder, clearSketch, fitIslands, focusIsland, frameKorea, initMap, refreshMapSize, resetMapView, setBasemap, startSketch, stopSketch, syncMarkers, zoomBy } from './map.js'
 import {
   backToList,
   bindTouchGestures,
@@ -36,7 +40,6 @@ import {
   openDetail,
   renderStatus,
   setDetailTab,
-  syncTypeControls,
   setSheetLevel,
   toast,
   toggleDrawer,
@@ -47,7 +50,9 @@ import {
 
 const desktopQuery = window.matchMedia('(min-width: 961px)')
 const coastFrame = document.querySelector('.coast-frame')
-const coastSearch = document.querySelector('#type2-keyword')
+const searchForm = document.querySelector('#search-form, #type2-search')
+const searchKeyword = document.querySelector('#search-keyword, #type2-keyword')
+let finder
 const searchHints = {
   all: '도서명, 지역, 관리번호 검색', name: '도서명 검색', code: '관리번호 검색', region: '지역 검색',
 }
@@ -58,13 +63,13 @@ function applyFilters({ fit = false } = {}) {
     filters.selectedId = null
     closeDetail()
   }
-  document.querySelector('#search-keyword').placeholder = searchHints[filters.scope]
+  if (!finder) searchKeyword.placeholder = searchHints[filters.scope]
   const listState = renderList()
-  if (listState?.mode === 'tree' || filters.view === 'tree') {
-    renderTree()
-  }
+  if (!finder && filters.view === 'tree') renderTree()
   syncMarkers(islands)
-  syncTypeControls()
+  categories.sync()
+  syncLayers()
+  finder?.sync(listState.items)
   renderStatus()
   document.querySelectorAll('.map-filter-select').forEach((select) => {
     const box = select.closest('.map-filter')
@@ -77,8 +82,9 @@ function chooseIsland(id, { fly = true, popup = true, detail = false } = {}) {
   const island = islandById(id)
   if (!island) return
   if (detail) {
-    if (coastFrame) showTypePane('card')
-    else toggleStatus(false)
+    finder?.expand()
+    if (coastFrame?.classList.contains('is-collapsed')) setCoastCollapsed(false)
+    toggleStatus(false)
   } else if (isDetailOpen()) {
     closeDetail({ keepList: false })
   }
@@ -86,7 +92,7 @@ function chooseIsland(id, { fly = true, popup = true, detail = false } = {}) {
   if (!visible.some((item) => item.id === id)) {
     setTypes(TYPE_ORDER, { resetPage: false })
     filters.keyword = ''
-    document.querySelector('#search-keyword').value = ''
+    searchKeyword.value = ''
     document.querySelector('#search-scope').value = 'all'
     filters.scope = 'all'
   }
@@ -94,35 +100,46 @@ function chooseIsland(id, { fly = true, popup = true, detail = false } = {}) {
   const index = filteredIslands().findIndex((item) => item.id === id)
   filters.page = Math.floor(index / PAGE_SIZE) + 1
   applyFilters()
-  // applyFilters → syncMarkers가 팝업을 닫으므로, 상세가 아닐 때만 다시 연다
-  focusIsland(island, { popup: popup && !detail, fly })
   if (detail) {
     openDetail(id)
-    window.setTimeout(refreshMapSize, 280)
+    if (finder) refreshMapSize()
+    else window.setTimeout(refreshMapSize, 280)
   } else if (!desktopQuery.matches) {
     // 모바일에서 목록만 고르면 지도·팝업이 보이게 목록을 닫는다
+    if (finder && window.matchMedia('(max-width: 700px)').matches) finder.collapse()
     toggleList(false)
     closeDetail({ keepList: false })
   }
+  // 상세 패널이 차지하는 폭을 반영한 다음 도서 위치로 이동한다.
+  focusIsland(island, { popup: popup && !detail, fly })
   const card = document.querySelector('.island-card.is-selected')
-  if (desktopQuery.matches && card?.offsetWidth) card.scrollIntoView({ block: 'nearest' })
+  if ((desktopQuery.matches || finder) && card?.offsetWidth && filters.view === 'card') {
+    card.scrollIntoView({ block: 'nearest' })
+  }
 }
 
-function setLegend(open) {
-  const legend = document.querySelector('#map-legend')
-  legend.classList.toggle('is-open', open)
-  legend.classList.toggle('is-off', !open)
+function bindLegendPosition() {
+  const stage = document.querySelector('#map-stage')
+  const tools = stage.querySelector('.map-tools')
   const button = document.querySelector('#tool-legend')
-  button.classList.toggle('is-active', open)
-  button.setAttribute('aria-expanded', String(open))
-}
+  const legend = document.querySelector('#pop-legend')
 
-function markTypeNav(view) {
-  document.querySelectorAll('[data-type-view]').forEach((item) => {
-    const on = item.dataset.typeView === (view === 'tree' ? 'card' : view)
-    item.classList.toggle('is-active', on)
-    item.setAttribute('aria-pressed', String(on))
-  })
+  function positionLegend() {
+    if (legend.hidden) return
+    const map = stage.getBoundingClientRect()
+    const anchor = button.getBoundingClientRect()
+    const top = anchor.top - map.top + (anchor.height - legend.offsetHeight) / 2
+    const topSpace = finder ? tools.offsetTop : coastFrame ? 8 : 70
+    const bottomSpace = desktopQuery.matches || finder ? 12 : 84
+    legend.style.top = `${Math.max(topSpace, Math.min(top, map.height - bottomSpace - legend.offsetHeight))}px`
+    legend.style.right = `${map.right - anchor.left + 10}px`
+  }
+
+  const observer = new ResizeObserver(positionLegend)
+  observer.observe(stage)
+  observer.observe(tools)
+  observer.observe(legend)
+  tools.addEventListener('scroll', positionLegend)
 }
 
 function setCoastCollapsed(collapsed) {
@@ -137,22 +154,10 @@ function setCoastCollapsed(collapsed) {
 function showTypePane(view, fit = false) {
   if (coastFrame.classList.contains('is-collapsed')) setCoastCollapsed(false)
   closeDetail()
-  markTypeNav(view)
-  const listLike = view === 'card' || view === 'tree'
-  document.querySelectorAll('.type2-pane').forEach((pane) => {
-    const on = listLike ? pane.dataset.pane === 'list' : pane.dataset.pane === view
-    pane.hidden = !on
-    pane.classList.toggle('is-on', on)
-  })
-  toggleStatus(view === 'status')
-  document.querySelector('#sheet-handle .sheet-label').textContent =
-    `${document.querySelector('.type-nav-btn.is-active').innerText.trim()} 보기`
-  if (listLike) {
-    setListView(view)
-    applyFilters({ fit })
-    document.querySelector('.sidebar-main').scrollTop = 0
-  }
-  if (!desktopQuery.matches) setSheetLevel(listLike ? 'half' : 'full')
+  setListView(view)
+  applyFilters({ fit })
+  document.querySelector('.sidebar-main').scrollTop = 0
+  if (!desktopQuery.matches) toggleList(true)
 }
 
 const AUTH_KEY = 'muindo-auth'
@@ -218,11 +223,8 @@ function bindAuth() {
   )
 
   document.querySelector('#login-to-join')?.addEventListener('click', () => {
-    document.querySelector('#modal_login .close-modal')?.click()
-    window.setTimeout(() => {
-      document.querySelector('[data-auth="join"]')?.click()
-    }, 180)
-  })
+    document.querySelector('#modal_login .close-modal').click()
+  }, { capture: true })
 
   document.querySelector('#login-form')?.addEventListener('submit', (event) => {
     event.preventDefault()
@@ -260,7 +262,6 @@ function bindAuth() {
 function bindTypeNav() {
   const nav = document.querySelector('.type-nav')
   if (!nav) return
-  document.querySelector('.type2-stage').prepend(document.querySelector('#sheet-handle'))
   nav.addEventListener('click', (event) => {
     const button = event.target.closest('[data-type-view]')
     if (!button) return
@@ -268,22 +269,6 @@ function bindTypeNav() {
   })
   document.querySelector('#coast-collapse')?.addEventListener('click', () => {
     setCoastCollapsed(!coastFrame.classList.contains('is-collapsed'))
-  })
-
-  document.addEventListener('click', (event) => {
-    const tab = event.target.closest('[data-doc-tab]')
-    if (!tab) return
-    const doc = tab.closest('.coast-doc')
-    if (!doc) return
-    const name = tab.dataset.docTab
-    doc.querySelectorAll('[data-doc-tab]').forEach((item) => {
-      const on = item === tab
-      item.classList.toggle('is-on', on)
-      item.setAttribute('aria-selected', String(on))
-    })
-    doc.querySelectorAll('[data-doc-panel]').forEach((panel) => {
-      panel.hidden = panel.dataset.docPanel !== name
-    })
   })
 }
 
@@ -308,22 +293,18 @@ function syncSketchTools(activePanel = null) {
 }
 
 function resetAll() {
+  finder?.reset()
   filters.keyword = ''
   filters.scope = 'all'
-  filters.sea = 'all'
+  setSea('all')
   filters.area = 'all'
   filters.page = 1
   filters.selectedId = null
   treeState.checked.clear()
   treeState.radioId = null
   treeState.expanded = new Set(['root'])
-  document.querySelector('#search-keyword').value = ''
-  if (coastSearch) coastSearch.value = ''
+  searchKeyword.value = ''
   document.querySelector('#search-scope').value = 'all'
-  const seaFilter = document.querySelector('#sea-filter')
-  const areaFilter = document.querySelector('#area-filter')
-  if (seaFilter) seaFilter.value = 'all'
-  if (areaFilter) areaFilter.value = 'all'
   setTypes(TYPE_ORDER)
   closePopovers()
   closeDetail()
@@ -362,17 +343,24 @@ function closePortalMenu() {
 
 function bind() {
   bindAuth()
-  document.querySelector('#search-form').addEventListener('submit', (event) => {
+  searchForm.addEventListener('submit', (event) => {
     event.preventDefault()
-    filters.keyword = document.querySelector('#search-keyword').value
+    if (finder && !finder.submit()) return
+    filters.keyword = searchKeyword.value
     filters.scope = document.querySelector('#search-scope').value
     filters.page = 1
-    applyFilters({ fit: true })
+    if (coastFrame) showTypePane(filters.view, true)
+    else applyFilters({ fit: !filters.radius })
   })
 
-  document.querySelector('#search-keyword').addEventListener('input', (event) => {
+  searchKeyword.addEventListener('input', (event) => {
+    if (coastFrame) {
+      if (!searchKeyword.value && filters.keyword) searchForm.requestSubmit()
+      return
+    }
     filters.keyword = event.target.value
     filters.page = 1
+    if (finder) document.querySelector('.sidebar-main').scrollTop = 0
     applyFilters()
   })
 
@@ -389,8 +377,7 @@ function bind() {
   })
 
   document.querySelector('#sea-filter')?.addEventListener('change', (event) => {
-    filters.sea = event.target.value
-    filters.page = 1
+    setSea(event.target.value)
     applyFilters({ fit: true })
   })
 
@@ -400,22 +387,11 @@ function bind() {
     applyFilters({ fit: true })
   })
 
-  document.querySelector('#layer-checks').addEventListener('change', () => {
-    const checked = [...document.querySelectorAll('#layer-checks input:checked')].map((input) => input.value)
-    if (!checked.length) {
-      toast('레이어는 하나 이상 켜 두어야 합니다.')
-      syncTypeControls()
-      return
-    }
-    setTypes(checked)
-    applyFilters({ fit: true })
-  })
-
   document.querySelectorAll('.view-switch-btn').forEach((tab) => {
     tab.addEventListener('click', (event) => {
       event.preventDefault()
+      if (finder && tab.dataset.view !== filters.view) closeDetail()
       setListView(tab.dataset.view)
-      markTypeNav(tab.dataset.view)
       applyFilters()
     })
   })
@@ -425,7 +401,8 @@ function bind() {
     input.addEventListener('change', () => {
       if (!input.checked) return
       setTreeMode(input.value)
-      renderTree()
+      if (finder) finder.sync(filteredIslands())
+      else renderTree()
     })
   })
 
@@ -486,10 +463,10 @@ function bind() {
     }
     const card = event.target.closest('.island-card')
     if (!card) return
-    chooseIsland(card.dataset.id, { detail: false, popup: true, fly: true })
+    chooseIsland(card.dataset.id, { detail: Boolean(finder), popup: true, fly: true })
   })
 
-  document.querySelector('#island-pagination').addEventListener('click', (event) => {
+  document.querySelector('#island-pagination')?.addEventListener('click', (event) => {
     const link = event.target.closest('[data-page]')
     if (!link) return
     event.preventDefault()
@@ -506,86 +483,12 @@ function bind() {
     }
   })
 
-  document.querySelector('#type2-search')?.addEventListener('submit', (event) => {
-    event.preventDefault()
-    const value = document.querySelector('#type2-keyword').value
-    const keyword = document.querySelector('#search-keyword')
-    if (keyword) keyword.value = value
-    filters.keyword = value
-    filters.scope = 'all'
-    filters.page = 1
-    showTypePane('card', true)
-  })
-  coastSearch?.addEventListener('input', () => {
-    if (!coastSearch.value && filters.keyword) document.querySelector('#type2-search').requestSubmit()
-  })
-
-  document.querySelector('#menu-search')?.addEventListener('submit', (event) => {
-    event.preventDefault()
-    const value = document.querySelector('#menu-search-input').value
-    document.querySelector('#search-keyword').value = value
-    document.querySelector('#search-scope').value = 'name'
-    filters.keyword = value
-    filters.scope = 'name'
-    filters.page = 1
-    applyFilters({ fit: true })
-    closePortalMenu()
-    if (!desktopQuery.matches) setSheetLevel('half')
-  })
-
-  document.addEventListener('click', (event) => {
-    const portalLink = event.target.closest('.krds-main-menu a[href="#"], #mobile-nav a[href="#"]')
-    if (portalLink) event.preventDefault()
-
-    const menuItem = event.target.closest('[data-menu]')
-    if (menuItem) {
-      const menu = menuItem.dataset.menu
-      window.setTimeout(closePortalMenu, 0)
-      if (menu === 'map') {
-        closePopovers()
-        closeDetail()
-        toggleStatus(false)
-        fitIslands(filteredIslands())
-      }
-      if (menu === 'list' || menu === 'tree') {
-        const view = menu === 'tree' ? 'tree' : 'card'
-        if (document.body.dataset.layout === 'type2') showTypePane(view)
-        else {
-          setListView(view)
-          applyFilters()
-          if (!desktopQuery.matches) setSheetLevel('half')
-        }
-      }
-      if (menu === 'sea') {
-        filters.sea = menuItem.dataset.value
-        filters.page = 1
-        const seaFilter = document.querySelector('#sea-filter')
-        if (seaFilter) seaFilter.value = filters.sea
-        if (coastFrame) showTypePane('card', true)
-        else applyFilters({ fit: true })
-      }
-      if (menu === 'type') {
-        setTypes([menuItem.dataset.value])
-        if (coastFrame) showTypePane('card', true)
-        else applyFilters({ fit: true })
-      }
-      if (menu === 'status') {
-        if (document.body.dataset.layout === 'type2') {
-          showTypePane('status')
-        } else {
-          closeDetail()
-          toggleStatus(true)
-          window.setTimeout(refreshMapSize, 280)
-        }
-      }
-    }
-  })
-
   document.addEventListener('click', (event) => {
     const actionNode = event.target.closest('[data-action]')
     const action = actionNode?.dataset.action
     if (action === 'home') {
       event.preventDefault()
+      finder?.collapse()
       if (coastFrame) showTypePane('card')
       closePopovers()
       closeDetail()
@@ -626,14 +529,11 @@ function bind() {
     if (action === 'focus-detail') {
       const id = actionNode.dataset.id || currentDetailId()
       closeDetail({ keepList: true })
+      finder?.collapse()
       window.setTimeout(() => {
         chooseIsland(id, { popup: true, fly: true, detail: false })
         refreshMapSize()
       }, 200)
-    }
-    if (action === 'layers-all') {
-      setTypes(TYPE_ORDER)
-      applyFilters({ fit: true })
     }
     if (action === 'clear-sketch' || action === 'stop-sketch') {
       const panel = actionNode.closest('[data-sketch]')
@@ -655,6 +555,7 @@ function bind() {
   document.querySelector('#zoom-in').addEventListener('click', () => zoomBy(1))
   document.querySelector('#zoom-out').addEventListener('click', () => zoomBy(-1))
   bindZoomLadder()
+  bindLegendPosition()
   function closePicker(panel) {
     closePopovers()
     document.querySelector(`[aria-controls="${panel.id}"]`).focus({ preventScroll: true })
@@ -664,7 +565,9 @@ function bind() {
     button.addEventListener('click', (event) => {
       togglePopover(panel.id, button)
       if (!panel.hidden && event.detail === 0) {
-        const selected = panel.querySelector('input[type="radio"]:checked') ?? panel.querySelector('input')
+        const selected = panel.querySelector('select, input[type="radio"]:checked')
+          ?? panel.querySelector('input')
+          ?? panel.querySelector('.picker-head button')
         selected.focus({ preventScroll: true })
       }
     })
@@ -678,9 +581,6 @@ function bind() {
     closePopovers()
     syncSketchTools()
     resetMapView()
-  })
-  document.querySelector('#tool-legend').addEventListener('click', (event) => {
-    setLegend(event.currentTarget.getAttribute('aria-expanded') !== 'true')
   })
   document.querySelectorAll('[data-sketch] input').forEach((input) => {
     input.addEventListener('change', () => {
@@ -705,10 +605,10 @@ function bind() {
       event.preventDefault()
       if (coastFrame?.classList.contains('is-collapsed')) setCoastCollapsed(false)
       if (!desktopQuery.matches && !coastFrame) setSheetLevel('half')
-      const search = coastSearch || document.querySelector('#search-keyword')
-      search.focus({ preventScroll: true })
+      searchKeyword.focus({ preventScroll: true })
     }
     if (event.key !== 'Escape' || isModalOpen()) return
+    if (categories.close()) return
     const picker = document.querySelector('.tool-picker:not([hidden])')
     if (picker) {
       closePicker(picker)
@@ -718,12 +618,12 @@ function bind() {
       backToList()
       return
     }
+    finder?.escape()
     closePopovers()
     toggleDrawer(false)
   })
 
   desktopQuery.addEventListener('change', () => {
-    setLegend(desktopQuery.matches && !coastFrame)
     const rail = document.querySelector('#side-rail')
     if (coastFrame) setCoastCollapsed(false)
     if (desktopQuery.matches) {
@@ -745,20 +645,23 @@ function bind() {
 }
 
 fillStaticPanels()
+const categories = bindCategories(applyFilters)
+const syncLayers = bindLayers(applyFilters)
 initMap({
   onSelect: (id, options) => chooseIsland(id, { popup: true, fly: true, detail: false, ...options }),
   onDetail: (id) => chooseIsland(id, { fly: true, popup: true, detail: true }),
-  onMove: () => {
-    document.querySelector('#stat-bounds').textContent = String(countInView())
+  onMove: (count) => {
+    const bounds = document.querySelector('#stat-bounds')
+    if (bounds) bounds.textContent = String(count)
   },
 })
+if (document.body.dataset.layout === 'type3') finder = bindFinder(applyFilters)
 bind()
 if (document.body.dataset.layout === 'type2') {
   setBasemap('satellite')
   const satellite = document.querySelector('#base-satellite')
   if (satellite) satellite.checked = true
 }
-setLegend(desktopQuery.matches && !coastFrame)
 setListView('card')
 if (!desktopQuery.matches) setSheetLevel('peek')
 applyFilters({ fit: true })

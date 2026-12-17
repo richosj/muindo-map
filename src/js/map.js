@@ -9,6 +9,7 @@ import OSM from 'ol/source/OSM.js'
 import VectorSource from 'ol/source/Vector.js'
 import Feature from 'ol/Feature.js'
 import Point from 'ol/geom/Point.js'
+import { circular } from 'ol/geom/Polygon.js'
 import { fromLonLat, toLonLat } from 'ol/proj.js'
 import { boundingExtent, containsCoordinate, buffer as bufferExtent, getCenter } from 'ol/extent.js'
 import { Circle as CircleStyle, Fill, Stroke, Style, Text } from 'ol/style.js'
@@ -47,6 +48,8 @@ let baseLayer = null
 let markerSource = null
 /** @type {VectorLayer | null} */
 let markerLayer = null
+/** @type {VectorLayer | null} */
+let radiusLayer = null
 /** @type {Overlay | null} */
 let popupOverlay = null
 /** @type {HTMLElement | null} */
@@ -123,7 +126,44 @@ function closePopup() {
 function openPopup(island) {
   if (!popupOverlay || !popupEl || !island) return
   popupEl.innerHTML = popupHtml(island)
-  popupOverlay.setPosition(fromLonLat([island.lng, island.lat]))
+  const coordinate = fromLonLat([island.lng, island.lat])
+  popupOverlay.setPosition(coordinate)
+
+  // 기본 autoPan은 지도 위를 덮는 검색 패널을 고려하지 않는다.
+  const [top, left] = searchInsets()
+  const pixel = map.getPixelFromCoordinate(coordinate)
+  if (pixel && ((top && pixel[1] < top + popupEl.offsetHeight + 24) ||
+    (left && pixel[0] < left + popupEl.offsetWidth / 2 + 12))) {
+    const [width, height] = map.getSize()
+    const visibleHeight = height - top
+    map.getView().centerOn(coordinate, [width - left, visibleHeight], [
+      (width - left) / 2, Math.min(popupEl.offsetHeight + 24, visibleHeight - 32),
+    ])
+  }
+}
+
+// 접힌 검색창은 지도 위에 떠 있다. 세로 화면은 아래쪽, 가로 화면은 오른쪽에 지도를 맞춘다.
+function searchInsets() {
+  if (document.body.dataset.layout !== 'type3') return [0, 0]
+  const [width, height] = map.getSize()
+  if (width <= 600 && height >= 500) return [214, 0]
+  if (width <= 1240 && width > 450 && document.querySelector('.type3-rail:not(.is-expanded)')) {
+    if (height > width) return [252, 0]
+    return [0, Math.min(380, width - 280)]
+  }
+  return [0, 0]
+}
+
+function syncSearchPadding() {
+  const view = map.getView()
+  const [top, left] = searchInsets()
+  if ((view.padding?.[0] ?? 0) === top && (view.padding?.[3] ?? 0) === left) return
+  const center = view.getCenter()
+  view.padding = [top, 0, 0, left]
+  view.setCenter(center)
+  const style = map.getTargetElement().style
+  style.setProperty('--finder-x', `${left / 2}px`)
+  style.setProperty('--finder-y', `${top / 2}px`)
 }
 
 function koreaExtent() {
@@ -233,6 +273,38 @@ export function setBasemap(name) {
   map.getLayers().insertAt(0, baseLayer)
 }
 
+export function getMapCenter() {
+  const center = map?.getView().getCenter()
+  return center ? toLonLat(center) : null
+}
+
+export function showSearchRadius(center, km) {
+  if (!map) return
+  if (radiusLayer) {
+    map.removeLayer(radiusLayer)
+    radiusLayer = null
+  }
+  if (!center || !Number.isFinite(km) || km <= 0) return
+
+  const ring = circular(center, km * 1000, 128).transform('EPSG:4326', map.getView().getProjection())
+  radiusLayer = new VectorLayer({
+    zIndex: 5,
+    source: new VectorSource({
+      features: [new Feature(ring), new Feature(new Point(fromLonLat(center)))],
+    }),
+    style: new Style({
+      fill: new Fill({ color: 'rgba(37, 110, 244, 0.09)' }),
+      stroke: new Stroke({ color: '#0b50d0', width: 2, lineDash: [6, 4] }),
+      image: new CircleStyle({
+        radius: 5,
+        fill: new Fill({ color: '#0b50d0' }),
+        stroke: new Stroke({ color: '#fff', width: 2 }),
+      }),
+    }),
+  })
+  map.addLayer(radiusLayer)
+}
+
 export function syncMarkers(islands) {
   if (!map || !markerSource) return
   closePopup()
@@ -283,8 +355,9 @@ function homeZoom() {
   const width = extent[2] - extent[0]
   const height = extent[3] - extent[1]
   // 세로형 화면에서도 서해와 동해의 끝 도서가 잘리지 않도록 폭을 기준으로 맞춘다.
-  const availW = Math.max(size[0] - (size[0] < 560 ? 56 : 96), 220)
-  const availH = Math.max(size[1] - 96, 280)
+  const [top, left] = searchInsets()
+  const availW = Math.max(size[0] - left - (size[0] < 560 ? 56 : 96), 220)
+  const availH = Math.max(size[1] - top - 96, 280)
   const contain = Math.max(width / availW, height / availH)
   const zoom = view.getZoomForResolution(contain)
   return Math.max(5.3, Math.min(9, zoom))
@@ -297,6 +370,7 @@ export function frameKorea({ duration = 0 } = {}) {
   const zoom = homeZoom()
   zoomMin = zoom
   view.setMinZoom(zoom)
+  syncSearchPadding()
   const ladder = document.querySelector('#zoom-ladder')
   if (ladder) {
     ladder.innerHTML = ''
@@ -319,8 +393,9 @@ function zoomForExtent(extent) {
   if (!size?.[0] || !size?.[1]) return zoomMin
   const width = Math.max(extent[2] - extent[0], 1)
   const height = Math.max(extent[3] - extent[1], 1)
-  const availW = Math.max(size[0] - 120, 280)
-  const availH = Math.max(size[1] - 120, 280)
+  const [top, left] = searchInsets()
+  const availW = Math.max(size[0] - left - 120, 280)
+  const availH = Math.max(size[1] - top - 120, 280)
   const contain = Math.max(width / availW, height / availH)
   return Math.max(zoomMin, Math.min(12, view.getZoomForResolution(contain)))
 }
@@ -507,6 +582,7 @@ export function refreshMapSize() {
       ladder.setAttribute('aria-valuemin', String(zoomMin))
     }
   }
+  syncSearchPadding()
   if (zoom < nextMin - 0.01) frameKorea()
   else paintZoomLadder(map.getView().getZoom() ?? nextMin)
 }

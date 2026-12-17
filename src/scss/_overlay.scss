@@ -327,6 +327,9 @@ body.is-drawer {
   overflow: hidden;
 }
 
+body:not(.layout-type3) .help-regions,
+.layout-type3 .help-tree { display: none; }
+
 .guide-list,
 .help-list {
   display: flex;

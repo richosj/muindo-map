@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KRDS 현황 · 검색 패널형</title>
+    <meta name="description" content="지도 위에서 지역, 면적, 관리유형과 검색 반경으로 찾는 화면" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-gov.min.css" />
+  </head>
+  <body class="layout-type3" data-layout="type3">
+    <div id="krds-skip-link"><a href="#container">본문 바로가기</a></div>
+    <div id="wrap" class="app">
+      <include src="src/partials/masthead.html" />
+      <div id="container" class="app-body">
+        <div class="type3-rail">
+          <aside class="finder" id="sidebar" aria-label="검색">
+            <include src="src/partials/type3-search.html" />
+            <button type="button" class="finder-toggle" aria-controls="finder-results" aria-expanded="false">
+              <span>보기</span>
+              <i class="mu-icon ico-angle" aria-hidden="true"></i>
+            </button>
+            <section id="finder-results" class="finder-results" aria-label="검색 결과" hidden>
+              <div class="finder-toolbar">
+                <p id="result-count" class="result-count" aria-live="polite"></p>
+                <div class="finder-views" role="tablist" aria-label="목록 보기 방식">
+                  <button type="button" class="view-switch-btn is-active" role="tab" id="tab-view-card" aria-controls="panel-view-card" aria-selected="true" data-view="card">
+                    <i class="mu-icon ico-legend" aria-hidden="true"></i>목록
+                  </button>
+                  <button type="button" class="view-switch-btn" role="tab" id="tab-view-tree" aria-controls="panel-view-tree" aria-selected="false" data-view="tree">
+                    <i class="mu-icon ico-layer" aria-hidden="true"></i> 트리
+                  </button>
+                </div>
+              </div>
+              <div class="finder-options">
+                <div class="finder-order" role="group" aria-label="목록 정렬">
+                  <button type="button" data-order="default" aria-pressed="true">기본순</button>
+                  <button type="button" data-order="name" aria-pressed="false">가나다순</button>
+                  <button type="button" data-order="area" aria-pressed="false">면적 큰 순</button>
+                </div>
+                <button type="button" data-action="reset-filter">
+                  <i class="mu-icon ico-reset" aria-hidden="true"></i>조건 초기화
+                </button>
+              </div>
+              <include src="src/partials/results.html" />
+            </section>
+          </aside>
+          <aside class="region-panel" id="region-panel" aria-labelledby="region-title" hidden>
+            <header class="region-head">
+              <h2 id="region-title"></h2>
+              <button type="button" class="region-close" aria-label="지역 도서 목록 닫기">
+                <i class="mu-icon ico-close" aria-hidden="true"></i>
+              </button>
+            </header>
+            <p class="region-count" aria-live="polite"></p>
+            <ul class="region-islands"></ul>
+          </aside>
+          <include src="src/partials/detail-panel.html" />
+        </div>
+        <include src="src/partials/map-stage.html" />
+        <include src="src/partials/status-panel.html" />
+      </div>
+    </div>
+    <include src="src/partials/modals.html" />
+    <div id="toast" class="app-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

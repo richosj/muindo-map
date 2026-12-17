@@ -2,12 +2,12 @@
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h2 id="tit_modal_guide" class="modal-title">무인도서 관리유형</h2>
+        <h2 id="tit_modal_guide" class="modal-title">KRDS 관리유형</h2>
       </div>
       <div class="modal-conts">
         <div class="conts-area">
           <p class="detail-copy">
-            무인도서의 보전 및 관리에 관한 법률에 따라 무인도서는 보전 가치와 이용 가능성에 따라 네 유형으로 나뉩니다.
+            KRDS의 보전 및 관리에 관한 법률에 따라 KRDS는 보전 가치와 이용 가능성에 따라 네 유형으로 나뉩니다.
             이 화면의 유형 배정은 안내를 위한 표본입니다.
           </p>
           <ul class="guide-list">
@@ -52,9 +52,10 @@
         <div class="conts-area">
           <ol class="help-list">
             <li>왼쪽 목록에서 도서를 고르거나 지도의 점을 누르면 위치가 맞춰집니다.</li>
-            <li>검색창은 도서명, 관리번호, 지역을 범위로 좁힐 수 있습니다.</li>
+            <li>도서명, 관리번호, 지역으로 검색할 수 있습니다.</li>
             <li>지도 왼쪽 위의 관리유형과 레이어는 같은 조건을 목록과 지도에 함께 적용합니다.</li>
-            <li>기본형은 <strong>도서정보 → 통계 현황</strong>, 좌측 메뉴형은 <strong>현황통계</strong>에서 검색 결과를 확인합니다.</li>
+            <li class="help-tree">검색 결과를 <strong>도서 목록</strong>이나 <strong>지역별 트리</strong>로 볼 수 있습니다.</li>
+            <li class="help-regions"><strong>목록 보기</strong>에서 <strong>지역별 트리</strong>를 열고 해역 아래 시·도를 누르면 해당 지역의 도서 목록이 열립니다. 여러 지역을 함께 보려면 체크박스를 선택하세요.</li>
             <li><strong>상세보기</strong>에서 도서별 기본정보와 관리기준을 확인합니다.</li>
           </ol>
           <p class="detail-copy">슬래시(/) 키로 검색창에 초점을 옮기고, Esc로 열린 메뉴와 패널을 닫을 수 있습니다.</p>
@@ -115,7 +116,7 @@
             <button type="submit" class="krds-btn medium primary">로그인</button>
           </form>
           <div class="auth-links">
-            <button type="button" class="auth-join-link" id="login-to-join">회원가입 바로가기</button>
+            <button type="button" class="auth-join-link open-modal" id="login-to-join" data-auth="join" data-target="modal_join">회원가입 바로가기</button>
             <button type="button" class="auth-join-link is-sub open-modal" data-target="modal_login_guide">로그인 안내</button>
           </div>
           <p class="auth-note">체험용 로그인입니다. 이 탭에서 가입한 정보로 이용하세요. 실제 비밀번호는 입력하지 마세요.</p>
@@ -199,7 +200,7 @@
       </div>
       <div class="modal-conts">
         <div class="conts-area">
-          <p class="detail-copy">무인도서의 보전 및 관리에 관한 법률에 따라 무인도서는 절대보전, 준보전, 이용가능, 개발가능으로 나뉩니다.</p>
+          <p class="detail-copy">KRDS의 보전 및 관리에 관한 법률에 따라 KRDS는 절대보전, 준보전, 이용가능, 개발가능으로 나뉩니다.</p>
           <p class="detail-copy">이 화면의 법령 안내는 템플릿용 요약입니다. 실제 조문과 관리계획 고시는 연결하지 않습니다.</p>
         </div>
       </div>
@@ -224,7 +225,7 @@
       <div class="modal-conts">
         <div class="conts-area">
           <ul class="help-list">
-            <li>2026.12.01 무인도서 현황 지도 화면을 열었습니다.</li>
+            <li>2026.12.01 KRDS 현황 지도 화면을 열었습니다.</li>
             <li>2026.11.18 관리유형 범례 색을 정리했습니다.</li>
             <li>2026.10.02 회원서비스 안내를 추가했습니다.</li>
           </ul>
@@ -251,7 +252,7 @@
       <div class="modal-conts">
         <div class="conts-area">
           <ul class="help-list">
-            <li>무인도서 관리유형 안내문</li>
+            <li>KRDS 관리유형 안내문</li>
             <li>현황지도 이용 안내</li>
             <li>개인정보 처리 안내</li>
           </ul>

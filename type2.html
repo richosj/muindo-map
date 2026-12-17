@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>무인도서 현황 · 좌측 메뉴형</title>
+    <title>KRDS 현황 · 좌측 메뉴형</title>
     <meta
       name="description"
-      content="왼쪽 메뉴로 목록, 트리, 현황, 안내를 고르는 화면"
+      content="왼쪽 메뉴에서 도서 목록과 지역별 트리를 전환하는 지도 화면"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
@@ -21,17 +21,17 @@
 
     <div id="wrap" class="app">
       <include src="src/partials/masthead.html" />
-      <include src="src/partials/header.html" />
 
       <div id="container" class="app-body">
         <div class="coast-frame">
           <header class="coast-top">
-            <a class="coast-logo" href="#map" data-action="home" aria-label="무인도서 지도 처음으로">
+            <a class="coast-logo" href="#map" data-action="home" aria-label="KRDS 지도 처음으로">
               <img src="/icons/ico_logo_krds.svg" width="88" height="28" alt="KRDS" />
             </a>
             <form id="type2-search" class="coast-search" role="search">
-              <label class="sr-only" for="type2-keyword">무인도서 검색</label>
-              <input id="type2-keyword" type="search" placeholder="도서명, 지역, 관리번호 검색" autocomplete="off" />
+              <label class="sr-only" for="type2-keyword">KRDS 검색</label>
+              <input id="search-scope" type="hidden" value="all" />
+              <input id="type2-keyword" type="search" placeholder="지역, 관리번호 검색" autocomplete="off" />
               <button type="submit" aria-label="검색">
                 <i class="mu-icon ico-sch" aria-hidden="true"></i>
               </button>
@@ -39,63 +39,41 @@
           </header>
 
           <div class="coast-body">
-            <nav class="type-nav" aria-label="대메뉴">
-              <button type="button" class="type-nav-btn is-active" data-type-view="card" aria-pressed="true">
+            <nav class="type-nav" aria-label="탐색">
+              <button type="button" class="type-nav-btn is-active" id="tab-view-card" data-type-view="card" aria-controls="panel-view-card" aria-pressed="true">
                 <span class="type-nav-ico"><i class="mu-icon ico-legend" aria-hidden="true"></i></span>
-                <span class="type-nav-label">도서정보</span>
+                <span class="type-nav-label">목록</span>
               </button>
-              <button type="button" class="type-nav-btn" data-type-view="guide" aria-pressed="false">
-                <span class="type-nav-ico"><i class="mu-icon ico-layer" aria-hidden="true"></i></span>
-                <span class="type-nav-label">관리유형</span>
-              </button>
-              <button type="button" class="type-nav-btn" data-type-view="status" aria-pressed="false">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                  <path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/>
+              <button type="button" class="type-nav-btn" id="tab-view-tree" data-type-view="tree" aria-controls="panel-view-tree" aria-pressed="false">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="3" width="6" height="5" rx="1" />
+                  <path d="M12 8v4M5 16v-4h14v4" />
+                  <rect x="2" y="16" width="6" height="5" rx="1" />
+                  <rect x="16" y="16" width="6" height="5" rx="1" />
                 </svg>
-                <span class="type-nav-label">현황통계</span>
+                <span class="type-nav-label">트리</span>
               </button>
-              <button type="button" class="type-nav-btn" data-type-view="sea" aria-pressed="false">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                  <path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/>
-                </svg>
-                <span class="type-nav-label">해역정보</span>
-              </button>
-              <button type="button" class="type-nav-btn" data-type-view="news" aria-pressed="false">
-                <span class="type-nav-ico"><i class="mu-icon ico-info" aria-hidden="true"></i></span>
-                <span class="type-nav-label">알림마당</span>
-              </button>
-              <button type="button" class="type-nav-btn" data-type-view="member" aria-pressed="false">
+              <button type="button" class="type-nav-btn type-nav-auth open-modal" data-auth-guest data-auth="login" data-target="modal_login" aria-haspopup="dialog">
                 <span class="type-nav-ico"><i class="mu-icon ico-my" aria-hidden="true"></i></span>
-                <span class="type-nav-label">회원서비스</span>
+                <span class="type-nav-label">로그인</span>
+              </button>
+              <button type="button" class="type-nav-btn type-nav-auth" data-auth-user data-auth="logout" hidden>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5" />
+                </svg>
+                <span class="type-nav-label">로그아웃</span>
               </button>
               <button type="button" class="type-nav-btn type-nav-help open-modal" data-target="modal_help">
                 <span class="type-nav-ico"><i class="mu-icon ico-help" aria-hidden="true"></i></span>
                 <span class="type-nav-label">도움말</span>
               </button>
-              <a class="type-nav-back" href="index.html">화면 유형</a>
             </nav>
 
             <div class="side-rail" id="side-rail">
-              <div class="type2-stage">
-                <div class="type2-pane is-on" data-pane="list">
-                  <include src="src/partials/sidebar.html" />
-                </div>
-                <div class="type2-pane" data-pane="status" hidden>
-                  <include src="src/partials/status-panel.html" />
-                </div>
-                <div class="type2-pane" data-pane="guide" hidden>
-                  <include src="src/partials/type2-guide.html" />
-                </div>
-                <div class="type2-pane" data-pane="sea" hidden>
-                  <include src="src/partials/type2-sea.html" />
-                </div>
-                <div class="type2-pane" data-pane="news" hidden>
-                  <include src="src/partials/type2-news.html" />
-                </div>
-                <div class="type2-pane" data-pane="member" hidden>
-                  <include src="src/partials/type2-member.html" />
-                </div>
-              </div>
+              <aside class="sidebar" id="sidebar" aria-label="KRDS 검색 결과">
+                <include src="src/partials/sheet-handle.html" />
+                <include src="src/partials/sidebar-results.html" />
+              </aside>
               <include src="src/partials/detail-panel.html" />
             </div>
             <button type="button" class="coast-collapse" id="coast-collapse" aria-controls="side-rail" aria-expanded="true" aria-label="패널 접기">

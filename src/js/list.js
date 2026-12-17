@@ -1,4 +1,5 @@
-import { ISLANDS, TYPES, typeOf } from './data.js'
+import { ISLANDS, SEA_ORDER, TYPES, typeOf } from './data.js'
+import { getDistance } from 'ol/sphere.js'
 
 export const PAGE_SIZE = 8
 
@@ -6,8 +7,12 @@ export const filters = {
   keyword: '',
   scope: 'all',
   types: new Set(Object.keys(TYPES)),
-  sea: 'all',
+  seas: new Set(SEA_ORDER),
   area: 'all',
+  sido: '',
+  sigungu: '',
+  radius: null,
+  order: 'default',
   page: 1,
   selectedId: null,
   view: 'card',
@@ -32,9 +37,15 @@ function matchArea(area, range) {
 
 export function filteredIslands() {
   const keyword = filters.keyword.trim().toLowerCase()
-  return ISLANDS.filter((island) => {
+  const items = ISLANDS.filter((island) => {
     if (!filters.types.has(island.type)) return false
-    if (filters.sea !== 'all' && island.sea !== filters.sea) return false
+    if (filters.sido && island.sido !== filters.sido) return false
+    if (filters.sigungu && island.sigungu !== filters.sigungu) return false
+    if (filters.radius) {
+      const { center, km } = filters.radius
+      if (getDistance(center, [island.lng, island.lat]) > km * 1000) return false
+    }
+    if (!filters.seas.has(island.sea)) return false
     if (!matchArea(island.area, filters.area)) return false
     if (!keyword) return true
     const region = `${island.address} ${island.sido} ${island.sigungu} ${island.sea}`.toLowerCase()
@@ -47,6 +58,9 @@ export function filteredIslands() {
       region.includes(keyword)
     )
   })
+  if (filters.order === 'name') items.sort((a, b) => a.name.localeCompare(b.name, 'ko'))
+  if (filters.order === 'area') items.sort((a, b) => b.area - a.area)
+  return items
 }
 
 export function pageCount(total = filteredIslands().length) {
@@ -86,10 +100,11 @@ function highlight(text, keyword) {
 
 export function setListView(view) {
   filters.view = view === 'tree' ? 'tree' : 'card'
-  document.querySelectorAll('.view-switch-btn').forEach((tab) => {
-    const active = tab.dataset.view === filters.view
-    tab.classList.toggle('is-active', active)
-    tab.setAttribute('aria-selected', String(active))
+  document.querySelectorAll('.view-switch-btn, [data-type-view]').forEach((button) => {
+    const { view, typeView } = button.dataset
+    const active = (typeView || view) === filters.view
+    button.classList.toggle('is-active', active)
+    button.setAttribute(typeView ? 'aria-pressed' : 'aria-selected', String(active))
   })
   const cardPanel = document.querySelector('#panel-view-card')
   const treePanel = document.querySelector('#panel-view-tree')
@@ -117,10 +132,11 @@ export function renderList() {
 
   count.innerHTML = `검색 결과 <strong>${items.length}</strong>건`
   const sheetCount = document.querySelector('.sheet-label')
-  if (sheetCount && !list.closest('.type2-pane[hidden]')) {
-    sheetCount.textContent = `무인도서 ${items.length}건 · 목록 보기`
+  if (sheetCount) {
+    const label = filters.view === 'tree' ? '지역별 트리' : '목록'
+    sheetCount.textContent = `KRDS ${items.length}건 · ${label} 보기`
   }
-  document.querySelector('.sidebar-pager').hidden = filters.view === 'tree' || pages <= 1
+  if (pager) pager.closest('.sidebar-pager').hidden = filters.view === 'tree' || pages <= 1
   if (toggleCount) toggleCount.textContent = String(items.length)
 
   if (filters.view === 'tree') {
@@ -132,7 +148,7 @@ export function renderList() {
 
   if (pager) pager.hidden = false
 
-  list.innerHTML = pageItems
+  list.innerHTML = (pager ? pageItems : items)
     .map((island) => {
       const type = typeOf(island.type)
       const selected = island.id === filters.selectedId
@@ -163,6 +179,7 @@ export function renderList() {
 
   empty.hidden = items.length > 0
   list.hidden = items.length === 0
+  if (!pager) return { mode: 'card', items }
 
   const model = pageModel(filters.page, pages)
   const prev =
@@ -189,6 +206,13 @@ export function renderList() {
 export function setTypes(nextTypes, { resetPage = true } = {}) {
   filters.types = new Set(nextTypes)
   if (resetPage) filters.page = 1
+}
+
+export function setSea(value) {
+  // 여러 해역이 켜져 있으면 단일 선택 메뉴에서 그대로 유지한다.
+  if (value === 'mixed') return
+  filters.seas = new Set(value === 'all' ? SEA_ORDER : [value])
+  filters.page = 1
 }
 
 export function selectIsland(id) {

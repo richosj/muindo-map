@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>무인도서 현황 · 기본형</title>
+    <title>KRDS 현황 · 기본형</title>
     <meta
       name="description"
-      content="위 메뉴와 왼쪽 목록으로 무인도서를 찾는 기본 화면"
+      content="왼쪽 목록과 지도 필터로 KRDS를 찾는 기본 화면"
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link
@@ -21,11 +21,20 @@
 
     <div id="wrap" class="app">
       <include src="src/partials/masthead.html" />
-      <include src="src/partials/header.html" />
 
       <div id="container" class="app-body">
         <div class="side-rail" id="side-rail">
-          <include src="src/partials/sidebar.html" />
+          <aside class="sidebar" id="sidebar" aria-label="KRDS 목록">
+            <div class="sidebar-logo">
+              <h1>
+                <a href="#map" data-action="home" aria-label="KRDS 종합정보 홈">
+                  <img src="/icons/ico_logo_krds.svg" width="101" height="32" alt="KRDS" />
+                </a>
+              </h1>
+              <include src="src/partials/brand-actions.html" />
+            </div>
+            <include src="src/partials/sidebar.html" />
+          </aside>
           <include src="src/partials/detail-panel.html" />
         </div>
         <include src="src/partials/map-stage.html" />

@@ -1,4 +1,4 @@
-import { TYPES, TYPE_ORDER, islandById, typeOf } from './data.js'
+import { TYPES, TYPE_ORDER, SEA_ORDER, islandById, typeOf } from './data.js'
 import { filters, filteredIslands } from './list.js'
 import { countInView } from './map.js'
 
@@ -14,43 +14,16 @@ export function toast(message) {
 }
 
 export function fillStaticPanels() {
-  const layers = document.querySelector('#layer-checks')
   const legend = document.querySelector('#legend-list')
-  const mapLegend = document.querySelector('#map-legend-list')
-  const legendItems = TYPE_ORDER.map((id) => {
+  legend.innerHTML = TYPE_ORDER.map((id) => {
     const type = TYPES[id]
     return `<li><span class="legend-dot" style="background:${type.color}" aria-hidden="true"></span>${type.label}</li>`
   }).join('')
-
-  layers.innerHTML = TYPE_ORDER.map((id) => {
-    const type = TYPES[id]
-    return `<label class="picker-option">
-      <input type="checkbox" id="layer-${id}" value="${id}" checked />
-      <span class="picker-card">
-        <span class="legend-dot" style="background:${type.color}" aria-hidden="true"></span>${type.label}
-      </span>
-    </label>`
-  }).join('')
-  if (legend) legend.innerHTML = legendItems
-  if (mapLegend) mapLegend.innerHTML = legendItems
-}
-
-export function syncTypeControls() {
-  const select = document.querySelector('#type-filter')
-  const active = TYPE_ORDER.filter((id) => filters.types.has(id))
-  document.querySelector('#layer-count').textContent = `${active.length}개 선택`
-  document.querySelector('[data-action="layers-all"]').disabled = active.length === TYPE_ORDER.length
-  if (active.length === TYPE_ORDER.length) select.value = 'all'
-  else if (active.length === 1) select.value = active[0]
-  else select.value = 'mixed'
-  TYPE_ORDER.forEach((id) => {
-    const input = document.querySelector(`#layer-${id}`)
-    if (input) input.checked = filters.types.has(id)
-  })
 }
 
 export function renderStatus() {
   const total = document.querySelector('#stat-total')
+  if (!total) return
   const types = document.querySelector('#stat-types')
   const seas = document.querySelector('#stat-seas')
   const bounds = document.querySelector('#stat-bounds')
@@ -70,8 +43,7 @@ export function renderStatus() {
     </li>`
   }).join('')
 
-  const seaNames = ['서해', '남해', '동해', '제주']
-  seas.innerHTML = seaNames
+  seas.innerHTML = SEA_ORDER
     .map((sea) => {
       const count = results.filter((island) => island.sea === sea).length
       const width = Math.round((count / denominator) * 100)

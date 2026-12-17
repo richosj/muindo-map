@@ -126,7 +126,7 @@
   gap: 2px;
 }
 
-.member-link, .header-actions .screen-type-link {
+.member-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -154,10 +154,6 @@
   border-color: #9fb4ce;
   color: #123f74;
   &:hover { background: #edf4ff; }
-}
-
-.header-actions .screen-type-link {
-  text-decoration: none;
 }
 
 #modal_login, #modal_join, #modal_login_guide {
@@ -471,9 +467,6 @@
 }
 
 @media (max-width: 560px) {
-  .header-actions .screen-type-link {
-    display: none;
-  }
   .header-member .member-link {
     padding: 0 8px;
     font-size: 13px;

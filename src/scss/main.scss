@@ -7,6 +7,9 @@
 @use 'map';
 @use 'overlay';
 @use 'type2';
+@use 'type3';
+@use 'layers';
+@use 'categories';
 
 .sr-only {
   position: absolute;

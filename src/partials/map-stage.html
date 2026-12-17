@@ -1,5 +1,23 @@
 <main class="map-stage" id="map-stage" tabindex="-1">
-  <h2 class="sr-only">무인도서 지도</h2>
+  <h2 class="sr-only">KRDS 지도</h2>
+
+  <div class="map-categories" role="group" aria-label="지도 카테고리">
+    <div class="category-row">
+      <button type="button" class="category-more" aria-label="전체 카테고리 보기" aria-expanded="false" aria-controls="category-panel">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <circle cx="10" cy="4" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="10" cy="16" r="1.7"/>
+        </svg>
+      </button>
+    </div>
+    <section id="category-panel" aria-labelledby="category-title" hidden>
+      <div class="picker-head">
+        <h3 id="category-title">전체 카테고리</h3>
+        <button type="button" class="category-reset"><i class="mu-icon ico-reset" aria-hidden="true"></i>초기화</button>
+        <button type="button" class="category-close" aria-label="카테고리 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+      </div>
+      <div class="category-groups"></div>
+    </section>
+  </div>
 
   <div class="map-filter-bar" role="search" aria-label="지도 필터">
     <label class="map-filter">
@@ -18,6 +36,7 @@
       <span class="map-filter-key">해역</span>
       <select id="sea-filter" class="map-filter-select" title="해역">
         <option value="all">전체</option>
+        <option value="mixed" hidden>선택 해역</option>
         <option value="서해">서해</option>
         <option value="남해">남해</option>
         <option value="동해">동해</option>
@@ -37,12 +56,7 @@
     </label>
   </div>
 
-  <div id="map" class="map-canvas" role="application" aria-label="무인도서 OpenLayers 지도"></div>
-
-  <aside class="map-legend" id="map-legend" aria-label="무인도서 관리유형 범례">
-    <h3 class="map-legend-title">범례</h3>
-    <ul id="map-legend-list" class="legend-list"></ul>
-  </aside>
+  <div id="map" class="map-canvas" role="application" aria-label="KRDS OpenLayers 지도"></div>
 
   <div class="map-tools" role="toolbar" aria-label="지도 도구">
     <div class="tool-list">
@@ -66,7 +80,7 @@
         <span class="tool-ico"><i class="mu-icon ico-measure" aria-hidden="true"></i></span>
         <span class="tool-name">측정</span>
       </button>
-      <button type="button" class="tool-btn is-active" id="tool-legend" aria-label="범례" aria-expanded="true" aria-controls="map-legend">
+      <button type="button" class="tool-btn" id="tool-legend" aria-label="범례" aria-expanded="false" aria-controls="pop-legend">
         <span class="tool-ico"><i class="mu-icon ico-legend" aria-hidden="true"></i></span>
         <span class="tool-name">범례</span>
       </button>
@@ -138,21 +152,30 @@
 
   <section id="pop-layer" class="map-pop tool-picker" hidden aria-labelledby="pop-layer-title">
     <div class="picker-head">
-      <h3 id="pop-layer-title">표시 레이어</h3>
-      <span id="layer-count" role="status"></span>
+      <h3 id="pop-layer-title">레이어 리스트</h3>
       <button type="button" aria-label="레이어 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
     </div>
-    <div class="picker-grid" id="layer-checks" role="group" aria-labelledby="pop-layer-title" aria-describedby="layer-help"></div>
-    <div class="layer-actions">
-      <span id="layer-help">1개 이상 선택하세요.</span>
+    <div class="layer-toolbar">
+      <select id="layer-sort" aria-label="레이어 정렬">
+        <option value="manual">직접 설정한 순</option>
+        <option value="name">가나다순</option>
+        <option value="visible">표시 중인 순</option>
+      </select>
+      <button type="button" id="layer-reset"><i class="mu-icon ico-reset" aria-hidden="true"></i>초기화</button>
+    </div>
+    <div class="layer-groups" id="layer-checks"></div>
+    <div class="layer-footer">
+      <span id="layer-help">그룹별 1개 이상 선택하세요.</span>
       <button type="button" data-action="layers-all">전체 선택</button>
     </div>
   </section>
 
-  <section id="pop-legend" class="map-pop" hidden aria-labelledby="pop-legend-title">
-    <h3 id="pop-legend-title">지도 범례</h3>
+  <section id="pop-legend" class="map-pop tool-picker" hidden aria-labelledby="pop-legend-title">
+    <div class="picker-head">
+      <h3 id="pop-legend-title">범례</h3>
+      <button type="button" aria-label="범례 닫기"><i class="mu-icon ico-close" aria-hidden="true"></i></button>
+    </div>
     <ul id="legend-list" class="legend-list"></ul>
-    <p class="pop-note">색은 무인도서 관리유형을 나타냅니다.</p>
   </section>
 
   <section id="pop-draw" class="map-pop tool-picker" data-sketch="draw" hidden aria-labelledby="pop-draw-title">
